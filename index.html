@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Mail Pro - Free Disposable Temporary Email</title>
+  <!-- Favicon and Brand Icons -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYm9sdEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzYwYTVmYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyIiBzdGREZXZpYXRpb249IjIiIGZsb29kLWNvbG9yPSIjMDAwMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8IS0tIFNxdWlyY2xlIEJhc2UgLS0+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iMTIiIGZpbGw9InVybCgjcEdyYWQpIiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBFbnZlbG9wZSBPdXRsaW5lIC0tPgogIDxnIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICAgIDxyZWN0IHg9IjkiIHk9IjEzIiB3aWR0aD0iMzAiIGhlaWdodD0iMjIiIHJ4PSIzLjUiIGZpbGw9IiMwZDE1MjIiIGZpbGwtb3BhY2l0eT0iMC42IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICA8cGF0aCBkPSJNMTAgMTQuNUwyNCAyNS41TDM4IDE0LjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPCEtLSBMaWdodG5pbmcgQm9sdCBpbiBjZW50ZXIgLS0+CiAgICA8cGF0aCBkPSJNMjYgMThMMTggMjdIMjRMMjIgMzRMMzAgMjVIMjRMMjYgMThaIiBmaWxsPSJ1cmwoI2JvbHRHcmFkKSIgc3Ryb2tlPSIjMGQxNTIyIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/png" href="favicon-32.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mailtm: {
+              bg: '#0e1828',
+              sidebar: '#0d1522',
+              card: '#131f33',
+              cardHover: '#182740',
+              border: '#1a273b',
+              borderLight: '#24344d',
+              accent: '#3b82f6',
+              accentHover: '#2563eb',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0e1828;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1522;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #24344d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.15s ease-out forwards;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(59, 130, 246, 0.7); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 2s infinite;
+    }
+    /* Light Theme Adaptive Overrides */
+    html:not(.dark) body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    html:not(.dark) .bg-mailtm-bg {
+      background-color: #f8fafc !important;
+    }
+    html:not(.dark) .bg-mailtm-sidebar {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) .bg-mailtm-card {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) .hover\:bg-mailtm-cardHover:hover {
+      background-color: #f1f5f9 !important;
+    }
+    html:not(.dark) .border-mailtm-border {
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) .border-mailtm-borderLight {
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .text-white {
+      color: #0f172a !important;
+    }
+    html:not(.dark) .text-gray-200 {
+      color: #1e293b !important;
+    }
+    html:not(.dark) .text-gray-300 {
+      color: #334155 !important;
+    }
+    html:not(.dark) .text-gray-400 {
+      color: #64748b !important;
+    }
+    html:not(.dark) #customModal > div,
+    html:not(.dark) #qrModal > div {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+    html:not(.dark) #accountDrawer {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+    }
+  </style>
+</head>
+<body class="bg-mailtm-bg text-gray-200 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+  <!-- Floating Toast Notification -->
+  <div id="globalToast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-blue-600 text-white font-medium text-xs shadow-2xl flex items-center gap-2.5 animate-fadeIn">
+    <i data-lucide="check-circle" class="w-4 h-4"></i>
+    <span id="globalToastMsg">Notification message</span>
+  </div>
+
+  <!-- Top Global Header -->
+  <header class="h-14 bg-mailtm-sidebar border-b border-mailtm-border px-3 sm:px-4 flex items-center justify-between sticky top-0 z-40">
+    <!-- Left: Logo & Email Display -->
+    <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 mr-2">
+      <!-- Mobile Logo (Click to go Home) -->
+      <div onclick="showInboxView()" title="Go to Home / Inbox" class="md:hidden flex items-center gap-2 font-bold text-white text-base shrink-0 cursor-pointer select-none hover:opacity-90 transition">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-500 p-0.5 shadow-md shadow-blue-500/20 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="#2563eb"/>
+            <rect x="9" y="13" width="30" height="22" rx="3.5" fill="#0d1522" fill-opacity="0.6" stroke="#ffffff" stroke-width="2.2"/>
+            <path d="M10 14.5L24 25.5L38 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M26 18L18 27H24L22 34L30 25H24L26 18Z" fill="#38bdf8" stroke="#0d1522" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="hidden sm:inline font-sans font-extrabold text-sm tracking-tight text-white">Mail<span class="text-blue-400"> Pro</span></span>
+      </div>
+      
+      <!-- Current Active Email Box (Click to copy) -->
+      <div
+        onclick="copyActiveEmail()"
+        title="Click to copy email address"
+        class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg bg-mailtm-bg border border-mailtm-border hover:border-blue-500/50 cursor-pointer transition group max-w-full truncate shadow-sm"
+      >
+        <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-400 shrink-0"></i>
+        <span id="headerEmailDisplay" class="font-mono text-xs text-gray-200 group-hover:text-white select-all truncate">
+          Generating unbanned email...
+        </span>
+        <i data-lucide="copy" class="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-400 shrink-0"></i>
+        <span id="copiedToast" class="hidden text-[11px] text-emerald-400 font-bold ml-1 shrink-0 animate-pulse">Copied!</span>
+      </div>
+
+      <!-- Mobile QR Code Button -->
+      <button
+        onclick="openQrModal()"
+        title="Open on Mobile Phone (QR Code)"
+        class="flex items-center justify-center w-8 h-8 rounded-lg bg-mailtm-bg border border-mailtm-border hover:border-blue-500/50 text-gray-400 hover:text-white transition cursor-pointer shrink-0"
+      >
+        <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i>
+      </button>
+
+      <!-- Quick New Address Button -->
+      <button
+        onclick="createNewRandomAccount()"
+        title="Generate New Address"
+        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow transition cursor-pointer shrink-0"
+      >
+        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">New Address</span>
+      </button>
+
+      <!-- Active Clean Domain Badge -->
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-xs text-blue-400 font-mono font-semibold shrink-0" title="100% Unbanned Domain">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="topDomainBadgeText">@euploading.com (100% Unbanned)</span>
+      </div>
+    </div>
+
+    <!-- Right Controls: Status, Notification, Theme, Account Avatar, Drawer Toggle -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- Sync Status Pulse -->
+      <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Live Sync Active</span>
+      </div>
+
+      <!-- Desktop Push Notifications Toggle Button -->
+      <button
+        id="notifToggleBtn"
+        onclick="toggleNotifications()"
+        title="Toggle Desktop Notifications"
+        class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-mailtm-border/40 transition cursor-pointer relative"
+      >
+        <i id="notifIcon" data-lucide="bell" class="w-4 h-4"></i>
+        <span id="notifDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      </button>
+
+      <!-- Light / Dark Mode Toggle Button -->
+      <button
+        id="themeToggleBtn"
+        onclick="toggleTheme()"
+        title="Toggle Light / Dark Mode"
+        class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-mailtm-border/40 transition cursor-pointer"
+      >
+        <i id="themeIcon" data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+      </button>
+
+      <!-- Profile Avatar Button (Toggles Account Switcher Menu) -->
+      <button
+        id="profileBtn"
+        onclick="toggleAccountDropdown()"
+        title="Accounts & Settings"
+        class="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center transition shadow-md cursor-pointer border border-blue-400/30"
+      >
+        <span id="profileAvatarLetter">P</span>
+      </button>
+
+      <!-- Right Drawer Switcher Button -->
+      <button
+        onclick="toggleAccountDropdown()"
+        title="Open Accounts Panel"
+        class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-mailtm-border/40 transition cursor-pointer"
+      >
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Body Layout: Left Sidebar + Inbox / Reader + Right Dropdown Menu -->
+  <div class="flex-1 flex overflow-hidden relative">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-56 bg-mailtm-sidebar border-r border-mailtm-border p-4 hidden md:flex flex-col justify-between shrink-0">
+      <div class="space-y-6">
+        <!-- Logo (Click to go Home) -->
+        <div onclick="showInboxView()" title="Go to Home / Inbox" class="flex items-center gap-2.5 px-2 py-1 cursor-pointer select-none group hover:opacity-90 transition rounded-xl">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 p-0.5 shadow-lg shadow-blue-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-full h-full" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#2563eb"/>
+              <rect x="9" y="13" width="30" height="22" rx="3.5" fill="#0d1522" fill-opacity="0.6" stroke="#ffffff" stroke-width="2.2"/>
+              <path d="M10 14.5L24 25.5L38 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 18L18 27H24L22 34L30 25H24L26 18Z" fill="#38bdf8" stroke="#0d1522" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-white font-extrabold text-lg tracking-tight font-sans leading-tight group-hover:text-blue-400 transition-colors">Mail<span class="text-blue-400 group-hover:text-white"> Pro</span></div>
+            <div class="text-[9px] uppercase tracking-widest text-emerald-400 font-bold font-mono">100% UNBANNED</div>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-1">
+          <button
+            onclick="showInboxView()"
+            id="sideNavInbox"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-600/15 text-blue-400 border border-blue-500/20 text-xs font-semibold transition cursor-pointer"
+          >
+            <i data-lucide="inbox" class="w-4 h-4"></i>
+            <span>Inbox</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Stats -->
+      <div class="space-y-3 pt-4 border-t border-mailtm-border text-[11px] text-gray-400">
+        <div class="flex items-center justify-between px-2">
+          <span>Engine:</span>
+          <span id="engineBadge" class="font-mono text-emerald-400 font-semibold">Mail.tm API</span>
+        </div>
+        <div class="flex items-center justify-between px-2">
+          <span>Domain:</span>
+          <span id="domainBadge" class="font-mono text-blue-400 font-semibold">@euploading.com</span>
+        </div>
+        <button
+          onclick="refreshInbox(true)"
+          class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-mailtm-border/40 hover:bg-mailtm-border text-gray-300 hover:text-white text-xs font-medium transition cursor-pointer"
+        >
+          <i data-lucide="refresh-cw" id="sideRefreshIcon" class="w-3.5 h-3.5"></i>
+          <span>Check Mail</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col bg-mailtm-bg overflow-hidden relative">
+      
+      <!-- VIEW 1: INBOX LIST -->
+      <div id="inboxView" class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Inbox Subheader Toolbar -->
+        <div class="h-12 border-b border-mailtm-border px-6 flex items-center justify-between shrink-0 bg-mailtm-bg/50">
+          <div class="flex items-center gap-3">
+            <h1 class="text-xs uppercase tracking-wider text-gray-400 font-bold">Messages</h1>
+            <span id="unreadCountBadge" class="px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-semibold">
+              0 messages
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              onclick="refreshInbox(true)"
+              title="Refresh inbox"
+              class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-mailtm-border/40 transition cursor-pointer flex items-center gap-1.5 text-xs"
+            >
+              <i data-lucide="refresh-cw" id="topRefreshIcon" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages List / Empty State -->
+        <div id="messagesListWrapper" class="flex-1 overflow-y-auto">
+          <!-- Empty State -->
+          <div id="emptyInbox" class="h-full flex flex-col items-center justify-center p-8 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-mailtm-card border border-mailtm-border flex items-center justify-center mb-4 text-blue-400 shadow-inner">
+              <i data-lucide="inbox" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-base font-bold text-gray-200 mb-1">Your inbox is empty</h2>
+            <p class="text-xs text-gray-400 max-w-sm mb-4">
+              Waiting for incoming messages. Send an email or verification code to <span class="text-blue-400 font-mono font-semibold" id="emptyStateEmailAddress">your address</span>.
+            </p>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs">
+              <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+              <span>Auto-refreshing every 3.5 seconds</span>
+            </div>
+          </div>
+
+          <!-- Messages Container -->
+          <div id="messagesListContainer" class="divide-y divide-mailtm-border"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: MESSAGE READER -->
+      <div id="readerView" class="hidden flex-1 flex flex-col overflow-hidden bg-mailtm-bg">
+        <!-- Reader Toolbar -->
+        <div class="h-12 border-b border-mailtm-border px-6 flex items-center justify-between shrink-0 bg-mailtm-sidebar">
+          <button
+            onclick="showInboxView()"
+            class="flex items-center gap-2 text-xs font-semibold text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-mailtm-border/50 transition cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to Inbox</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              onclick="deleteCurrentOpenedMessage()"
+              title="Delete message"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold transition cursor-pointer"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reader Header Details -->
+        <div class="p-6 border-b border-mailtm-border bg-mailtm-sidebar/40">
+          <h2 id="readerSubjectTitle" class="text-lg font-bold text-white mb-3">Email Subject</h2>
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <div class="flex items-center gap-3">
+              <div id="readerSenderAvatarCircle" class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow">
+                M
+              </div>
+              <div>
+                <div id="readerSenderFrom" class="font-bold text-sm text-gray-100">Sender Name</div>
+                <div id="readerSenderAddress" class="text-xs text-gray-400 font-mono">sender@example.com</div>
+              </div>
+            </div>
+            <div id="readerDateText" class="text-right text-[11px] text-gray-400">Date</div>
+          </div>
+        </div>
+
+        <!-- Reader Body -->
+        <div class="flex-1 p-6 overflow-y-auto">
+          <!-- Detected OTP / Code Banner -->
+          <div id="otpCodeBanner" class="hidden mb-4 p-4 rounded-xl bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/40 flex items-center justify-between shadow-lg">
+            <div>
+              <div class="text-[11px] font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                <span>Detected Verification Code</span>
+              </div>
+              <div id="otpCodeText" class="text-2xl font-mono font-extrabold text-white tracking-widest mt-1 select-all">123456</div>
+            </div>
+            <button
+              onclick="copyOtpCode()"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow cursor-pointer"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Code</span>
+            </button>
+          </div>
+
+          <!-- Detected Confirmation / Verification Link Banner -->
+          <div id="confirmLinkBanner" class="hidden mb-4 p-4 rounded-xl bg-gradient-to-r from-emerald-600/20 to-teal-600/20 border border-emerald-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+            <div class="min-w-0 flex-1 mr-2">
+              <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>Detected Confirmation / Verification Link</span>
+              </div>
+              <div id="confirmLinkUrl" class="text-xs font-mono text-gray-300 truncate mt-1 select-all" title="">https://...</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                onclick="copyConfirmLink()"
+                class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-mailtm-border hover:bg-mailtm-borderLight text-gray-200 text-xs font-semibold transition cursor-pointer"
+                title="Copy confirmation URL"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Link</span>
+              </button>
+              <button
+                onclick="openConfirmLink()"
+                class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/25 cursor-pointer animate-pulse"
+                title="Open and confirm in new tab"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Confirm / Verify Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl overflow-hidden shadow-xl p-4 min-h-[400px]">
+            <iframe id="emailContentIframe" class="w-full min-h-[450px] border-0 rounded-lg" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT ACCOUNT SWITCHER PANEL -->
+    <div
+      id="accountDrawer"
+      class="hidden absolute top-0 right-0 w-80 bg-mailtm-sidebar border-l border-b border-mailtm-border shadow-2xl z-50 rounded-bl-2xl p-4 transition-all animate-fadeIn"
+    >
+      <!-- Current Signed In Box -->
+      <div class="pb-3 border-b border-mailtm-border">
+        <div class="text-[11px] text-gray-400 font-medium">You are signed in as:</div>
+        <div id="drawerCurrentAddress" class="font-bold text-xs text-white font-mono truncate mt-0.5 select-all">
+          loading...
+        </div>
+        <div class="mt-1 flex items-center gap-1.5 text-[10px] text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>100% Deliverability (Clean Domain)</span>
+        </div>
+      </div>
+
+      <!-- List of Saved Accounts (Click to switch!) -->
+      <div class="py-3">
+        <div class="text-[11px] uppercase tracking-wider text-gray-400 font-bold mb-2">Switch Account</div>
+        <div id="drawerAccountsList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Action Buttons at Bottom -->
+      <div class="pt-3 border-t border-mailtm-border space-y-2 text-xs">
+        <button
+          onclick="createNewRandomAccount()"
+          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-mailtm-border/40 font-medium transition cursor-pointer"
+        >
+          <i data-lucide="plus" class="w-4 h-4 text-blue-400"></i>
+          <span>Create an account</span>
+        </button>
+
+        <button
+          onclick="openCustomModal()"
+          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-mailtm-border/40 font-medium transition cursor-pointer"
+        >
+          <i data-lucide="edit-3" class="w-4 h-4 text-emerald-400"></i>
+          <span>Custom username</span>
+        </button>
+
+        <button
+          onclick="deleteActiveAccount()"
+          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-rose-400 hover:bg-rose-500/10 font-medium transition cursor-pointer"
+        >
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>Delete this account</span>
+        </button>
+
+        <button
+          onclick="clearAllAccounts()"
+          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-gray-400 hover:text-rose-400 hover:bg-rose-500/10 font-medium transition cursor-pointer text-[11px]"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset / Clear all accounts</span>
+        </button>
+
+        <!-- Backup & Sync Section (Point 5) -->
+        <div class="pt-2 border-t border-mailtm-border/70 space-y-1">
+          <div class="text-[10px] uppercase font-bold text-gray-400 px-1 tracking-wider">Backup & Transfer</div>
+          <button
+            onclick="exportAccountsBackup()"
+            class="w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-mailtm-border/40 font-medium transition cursor-pointer text-xs"
+            title="Download accounts as JSON"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span>Export Accounts (.json)</span>
+          </button>
+          <label
+            class="w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-mailtm-border/40 font-medium transition cursor-pointer text-xs"
+            title="Upload accounts JSON backup"
+          >
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Import Accounts (.json)</span>
+            <input type="file" id="importAccountsInput" accept=".json" onchange="importAccountsBackup(event)" class="hidden">
+          </label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL: Mobile Phone QR Code (Point 2) -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
+    <div class="bg-mailtm-sidebar border border-mailtm-border rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i>
+          <span>Open on Mobile Phone</span>
+        </h3>
+        <button onclick="closeModal('qrModal')" class="text-gray-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-gray-400 mb-4">Scan with your phone camera to instantly open and sync this temp inbox on mobile:</p>
+      
+      <div class="bg-white p-3 rounded-2xl inline-block shadow-xl mx-auto border border-gray-200">
+        <img id="qrCodeImage" src="" alt="Mobile Sync QR Code" class="w-48 h-48 rounded-lg block">
+      </div>
+
+      <div class="mt-4 p-2.5 rounded-xl bg-mailtm-bg border border-mailtm-border text-center">
+        <div id="qrAddressText" class="font-mono text-xs font-bold text-blue-400 truncate select-all">loading...</div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <button onclick="copyQrShareUrl()" class="w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Copy Mobile Sync Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Username -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-mailtm-sidebar border border-mailtm-border rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-4 h-4 text-blue-400"></i>
+          Custom Username
+        </h3>
+        <button onclick="closeModal('customModal')" class="text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block text-[11px] font-semibold text-gray-400 mb-1">Desired Username & Domain</label>
+          <div class="flex items-center gap-1.5 bg-mailtm-bg border border-mailtm-border rounded-lg px-3 py-2 focus-within:border-blue-500">
+            <input
+              type="text"
+              id="modalCustomUsername"
+              placeholder="e.g. premierautokeys"
+              class="bg-transparent text-xs text-white font-mono focus:outline-none flex-1"
+            >
+            <select
+              id="modalDomainSelect"
+              class="bg-mailtm-sidebar border border-mailtm-border text-xs text-emerald-400 font-mono font-semibold rounded px-2 py-1 focus:outline-none cursor-pointer"
+            >
+              <option id="modalOptMailTm" value="mailtm">@euploading.com (100% Unbanned)</option>
+            </select>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-1.5 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+            <span>Tip: Enter any name you like. 100% Unbanned domain & receives emails instantly!</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeModal('customModal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white">Cancel</button>
+        <button onclick="submitCustomUsername()" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">Set Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Chime Generator -->
+  <script>
+    let audioCtx = null;
+    function playChime() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+        g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", () => {
+      try {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }, { once: true });
+  </script>
+
+  <!-- Universal High-Deliverability Engine (Mail.tm + Guerrilla Fallback) -->
+  <script>
+    const STORAGE_KEY = "mailtm_accounts_data_v5";
+    const ACTIVE_KEY = "mailtm_active_key_v5";
+
+    let useMailTm = false;
+    let useV3 = false;
+    let mailTmDomain = "bwmyga.com";
+    let v3Domains = ["bwmyga.com", "lnovic.com", "ruutukf.com", "gmeenramy.com", "olipii.com", "ooynib.com", "tanpony.com"];
+    let v3MessageCache = {};
+
+    let savedAccounts = [];
+    let activeAccount = null;
+    let inboxMessages = [];
+    let openedMessage = null;
+    let autoSyncTimer = null;
+    let titleFlashTimer = null;
+    let currentDetectedOtp = null;
+
+    // Verified standby Mail.tm accounts if rate limit is hit
+    const STANDBY_ACCOUNTS = [
+      { address: "harun@euploading.com", password: "SecurePassword123!" },
+      { address: "harunmail1@euploading.com", password: "SecurePassword123!" },
+      { address: "harunvip99@euploading.com", password: "SecurePassword123!" },
+      { address: "proharun2026@euploading.com", password: "SecurePassword123!" }
+    ];
+
+    const AVATAR_COLORS = [
+      { bg: "bg-orange-600", text: "text-white" },
+      { bg: "bg-amber-600", text: "text-white" },
+      { bg: "bg-blue-600", text: "text-white" },
+      { bg: "bg-emerald-600", text: "text-white" },
+      { bg: "bg-purple-600", text: "text-white" },
+      { bg: "bg-rose-600", text: "text-white" },
+      { bg: "bg-teal-600", text: "text-white" }
+    ];
+
+    function getAvatarColor(char) {
+      const code = (char || 'M').charCodeAt(0);
+      return AVATAR_COLORS[code % AVATAR_COLORS.length];
+    }
+
+    function isBannedDomain(addr) {
+      if (!addr) return true;
+      const lower = addr.toLowerCase();
+      return lower.includes("pokemail.net") ||
+             lower.includes("grr.la") ||
+             lower.includes("sharklasers.com") || 
+             lower.includes("guerrillamail.com") || 
+             lower.includes("guerrillamailblock.com") || 
+             lower.includes("guerrillamail.biz") || 
+             lower.includes("guerrillamail.net") ||
+             lower.includes("spam4.me");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("globalToast");
+      const m = document.getElementById("globalToastMsg");
+      if (t && m) {
+        m.innerText = msg;
+        t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 3000);
+      }
+    }
+
+    // --- FEATURE 8: LIGHT / DARK THEME SWITCHER ---
+    function initTheme() {
+      const savedTheme = localStorage.getItem("pro_theme") || "dark";
+      applyTheme(savedTheme);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+    }
+
+    function applyTheme(theme) {
+      const icon = document.getElementById("themeIcon");
+      if (theme === "light") {
+        document.documentElement.classList.remove("dark");
+        if (icon) {
+          icon.setAttribute("data-lucide", "moon");
+          icon.className = "w-4 h-4 text-indigo-600";
+        }
+      } else {
+        document.documentElement.classList.add("dark");
+        if (icon) {
+          icon.setAttribute("data-lucide", "sun");
+          icon.className = "w-4 h-4 text-amber-400";
+        }
+      }
+      localStorage.setItem("pro_theme", theme);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- FEATURE 1: DESKTOP PUSH NOTIFICATIONS ---
+    let desktopNotificationsEnabled = (localStorage.getItem("pro_notif_enabled") === "true");
+
+    function updateNotifUi() {
+      const dot = document.getElementById("notifDot");
+      const btn = document.getElementById("notifToggleBtn");
+      if (window.Notification && Notification.permission === "granted" && desktopNotificationsEnabled) {
+        if (dot) dot.classList.remove("hidden");
+        if (btn) btn.title = "Desktop Notifications Active (Click to mute)";
+      } else {
+        if (dot) dot.classList.add("hidden");
+        if (btn) btn.title = "Click to enable Desktop Notifications";
+      }
+    }
+
+    async function toggleNotifications() {
+      if (!window.Notification) {
+        showToast("Your browser does not support desktop notifications.");
+        return;
+      }
+
+      if (Notification.permission === "default") {
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          desktopNotificationsEnabled = true;
+          localStorage.setItem("pro_notif_enabled", "true");
+          showToast("🔔 Desktop notifications enabled!");
+          triggerDesktopNotification("Mail Pro", "Desktop notifications are active! You will be alerted when new emails arrive.");
+        } else {
+          showToast("Notification permission denied.");
+        }
+      } else if (Notification.permission === "granted") {
+        desktopNotificationsEnabled = !desktopNotificationsEnabled;
+        localStorage.setItem("pro_notif_enabled", desktopNotificationsEnabled ? "true" : "false");
+        showToast(desktopNotificationsEnabled ? "🔔 Notifications enabled!" : "🔕 Notifications muted.");
+      } else {
+        showToast("Notifications blocked in browser settings. Please allow in site permissions.");
+      }
+      updateNotifUi();
+    }
+
+    function triggerDesktopNotification(title, body) {
+      if (window.Notification && Notification.permission === "granted" && desktopNotificationsEnabled) {
+        try {
+          const notif = new Notification(title, {
+            body: body,
+            icon: "favicon.png",
+            tag: "mail-pro-alert",
+            renotify: true
+          });
+          notif.onclick = function() {
+            window.focus();
+            showInboxView();
+          };
+        } catch (e) {}
+      }
+    }
+
+    // --- FEATURE 2: MOBILE QR CODE SYNC ---
+    let currentMobileShareUrl = "";
+
+    function openQrModal() {
+      if (!activeAccount) return;
+      document.getElementById("qrAddressText").innerText = activeAccount.address;
+
+      const syncPayload = {
+        address: activeAccount.address,
+        token: activeAccount.token || "",
+        password: activeAccount.password || "",
+        isMailTm: !!activeAccount.isMailTm,
+        sid: activeAccount.sid || ""
+      };
+
+      const baseAppUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseAppUrl}?sync=${encodeURIComponent(btoa(JSON.stringify(syncPayload)))}`;
+      currentMobileShareUrl = shareUrl;
+
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(shareUrl)}`;
+      document.getElementById("qrCodeImage").src = qrApiUrl;
+
+      document.getElementById("qrModal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function copyQrShareUrl() {
+      if (!currentMobileShareUrl) return;
+      navigator.clipboard.writeText(currentMobileShareUrl).then(() => {
+        showToast("Mobile sync link copied to clipboard!");
+      });
+    }
+
+    // --- FEATURE 5: ACCOUNTS BACKUP & RESTORE (EXPORT / IMPORT) ---
+    function exportAccountsBackup() {
+      if (!savedAccounts || savedAccounts.length === 0) {
+        showToast("No accounts to export.");
+        return;
+      }
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(savedAccounts, null, 2));
+      const downloadAnchor = document.createElement("a");
+      const dateStr = new Date().toISOString().split("T")[0];
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `mail-pro-backup-${dateStr}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast(`Exported ${savedAccounts.length} account(s) backup!`);
+    }
+
+    function importAccountsBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported) && imported.length > 0) {
+            let addedCount = 0;
+            for (const acc of imported) {
+              if (acc.address && !savedAccounts.some(a => a.address.toLowerCase() === acc.address.toLowerCase())) {
+                savedAccounts.push(acc);
+                addedCount++;
+              }
+            }
+            if (!activeAccount && savedAccounts.length > 0) {
+              activeAccount = savedAccounts[0];
+            }
+            saveAccounts();
+            renderDrawerAccountsList();
+            updateActiveDisplay();
+            refreshInbox(true);
+            showToast(`Imported ${addedCount} account(s) successfully!`);
+          } else {
+            showToast("Invalid JSON file format.");
+          }
+        } catch (err) {
+          showToast("Failed to read JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    async function initApp() {
+      initTheme();
+      updateNotifUi();
+
+      // Check Mobile QR Sync Auto-Import from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const syncParam = urlParams.get("sync");
+      if (syncParam) {
+        try {
+          const syncedAccount = JSON.parse(atob(syncParam));
+          if (syncedAccount && syncedAccount.address) {
+            savedAccounts = savedAccounts.filter(a => a.address.toLowerCase() !== syncedAccount.address.toLowerCase());
+            savedAccounts.unshift(syncedAccount);
+            activeAccount = syncedAccount;
+            saveAccounts();
+            window.history.replaceState({}, document.title, window.location.pathname);
+            showToast("Mobile Sync: Loaded " + syncedAccount.address);
+          }
+        } catch (e) {
+          console.warn("Sync parse error:", e);
+        }
+      }
+      lucide.createIcons();
+
+      // 1. Probe Mail.tm (/api-mail/domains) or Temp-Mail V3 (/api-mail/v3/domains)
+      try {
+        const dRes = await fetch("/api-mail/domains");
+        if (dRes.ok) {
+          const dData = await dRes.json();
+          const domains = dData["hydra:member"] || dData;
+          if (Array.isArray(domains) && domains.length > 0) {
+            useMailTm = true;
+            mailTmDomain = domains[0].domain || "euploading.com";
+          }
+        }
+      } catch (e) {
+        useMailTm = false;
+      }
+
+      if (!useMailTm) {
+        try {
+          const v3Res = await fetch("/api-mail/v3/domains");
+          if (v3Res.ok) {
+            const v3Data = await v3Res.json();
+            if (v3Data && Array.isArray(v3Data.domains) && v3Data.domains.length > 0) {
+              useV3 = true;
+              v3Domains = v3Data.domains.map(d => d.name).filter(Boolean);
+              mailTmDomain = v3Domains[0];
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Populate modal domain dropdown cleanly (Zero banned domains!)
+      const domainSelect = document.getElementById("modalDomainSelect");
+      if (domainSelect) {
+        if (useV3 && v3Domains.length > 0) {
+          domainSelect.innerHTML = v3Domains.map((d, i) => `<option value="${d}">${i === 0 ? "⭐ " : ""}@${d} (100% Unbanned)</option>`).join("");
+        } else {
+          domainSelect.innerHTML = `<option id="modalOptMailTm" value="mailtm">@${mailTmDomain} (100% Unbanned)</option>`;
+        }
+      }
+
+      // Update badges
+      const engBadge = document.getElementById("engineBadge");
+      const domBadge = document.getElementById("domainBadge");
+      const topBadge = document.getElementById("topDomainBadgeText");
+      if (engBadge) engBadge.innerText = useMailTm ? "Mail.tm API" : (useV3 ? "Pro Cloud API" : "Backup API");
+      if (domBadge) domBadge.innerText = "@" + mailTmDomain;
+      if (topBadge) topBadge.innerText = "@" + mailTmDomain + " (100% Unbanned)";
+
+      loadStoredAccounts();
+
+      // Purge any old banned domains or incompatible cached engine accounts
+      if (activeAccount && (isBannedDomain(activeAccount.address) || (useV3 && activeAccount.isMailTm))) {
+        savedAccounts = savedAccounts.filter(a => !isBannedDomain(a.address) && !(useV3 && a.isMailTm));
+        activeAccount = savedAccounts.length > 0 ? savedAccounts[0] : null;
+        saveAccounts();
+      }
+
+      // Ensure active account is ready for active engine
+      if (useV3 && (!activeAccount || !activeAccount.isV3)) {
+        await createNewRandomAccount();
+      } else if (useMailTm && (!activeAccount || !activeAccount.isMailTm || !activeAccount.token)) {
+        // Use verified standby account first to preserve creation quota for custom usernames!
+        let loaded = false;
+        for (const st of STANDBY_ACCOUNTS) {
+          try {
+            const tokRes = await fetch("/api-mail/token", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(st)
+            });
+            if (tokRes.ok) {
+              const tokData = await tokRes.json();
+              activeAccount = { address: st.address, token: tokData.token, password: st.password, isMailTm: true };
+              savedAccounts = savedAccounts.filter(a => a.address.toLowerCase() !== st.address.toLowerCase());
+              savedAccounts.unshift(activeAccount);
+              saveAccounts();
+              loaded = true;
+              break;
+            }
+          } catch(e) {}
+        }
+        if (!loaded) {
+          await createNewRandomAccount();
+        } else {
+          updateActiveDisplay();
+          await refreshInbox(true);
+        }
+      } else if (!activeAccount || !activeAccount.address) {
+        await createNewRandomAccount();
+      } else {
+        updateActiveDisplay();
+        await refreshInbox(true);
+      }
+
+      // Live sync every 3.5 seconds
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
+        refreshInbox(false);
+      }, 3500);
+
+      // Instant refresh on tab focus / visibilitychange
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          refreshInbox(false);
+          stopTitleFlashing();
+        }
+      });
+      window.addEventListener("focus", stopTitleFlashing);
+    }
+
+    function startTitleFlashing(count) {
+      if (document.hidden && !titleFlashTimer) {
+        let toggle = false;
+        titleFlashTimer = setInterval(() => {
+          document.title = toggle ? `(${count}) New Email! ✉️` : `Mail Pro`;
+          toggle = !toggle;
+        }, 1000);
+      }
+    }
+
+    function stopTitleFlashing() {
+      if (titleFlashTimer) {
+        clearInterval(titleFlashTimer);
+        titleFlashTimer = null;
+        document.title = "Mail Pro - Free Disposable Temporary Email";
+      }
+    }
+
+    function loadStoredAccounts() {
+      try {
+        localStorage.removeItem("mailtm_accounts_data_v4");
+        localStorage.removeItem("mailtm_active_key_v4");
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+        savedAccounts = raw ? JSON.parse(raw) : [];
+        savedAccounts = savedAccounts.filter(a => a && a.address && !isBannedDomain(a.address));
+
+        const activeKey = localStorage.getItem(ACTIVE_KEY);
+        if (activeKey && savedAccounts.length > 0) {
+          activeAccount = savedAccounts.find(a => (a.token === activeKey || a.sid === activeKey || a.address === activeKey)) || savedAccounts[0];
+        } else if (savedAccounts.length > 0) {
+          activeAccount = savedAccounts[0];
+        }
+      } catch {
+        savedAccounts = [];
+        activeAccount = null;
+      }
+    }
+
+    function saveAccounts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAccounts));
+      if (activeAccount) {
+        const key = activeAccount.token || activeAccount.sid || activeAccount.address;
+        localStorage.setItem(ACTIVE_KEY, key);
+      }
+    }
+
+    // Instant Account Generation
+    async function createNewRandomAccount() {
+      document.getElementById("headerEmailDisplay").innerHTML = `<span class="flex items-center gap-1.5 text-blue-400"><span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Generating unbanned email...</span>`;
+
+      // 0. Pro Cloud V3 Engine (Unbanned .com domains on Vercel, zero rate limits)
+      if (useV3) {
+        try {
+          const prefixes = ["harun", "premier", "agent", "cloud", "seo", "pro", "direct"];
+          const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+          const rand = Math.floor(Math.random() * 8999 + 1000);
+          const domain = v3Domains[Math.floor(Math.random() * v3Domains.length)] || mailTmDomain;
+          const res = await fetch("/api-mail/v3/email/new", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name: `${prefix}${rand}`, domain })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.email) {
+              const newAcc = {
+                address: data.email,
+                token: data.token || "",
+                isV3: true
+              };
+              savedAccounts = savedAccounts.filter(a => a.address.toLowerCase() !== newAcc.address.toLowerCase());
+              savedAccounts.unshift(newAcc);
+              activeAccount = newAcc;
+              saveAccounts();
+              updateActiveDisplay();
+              await refreshInbox(true);
+              showToast("New unbanned address: " + newAcc.address);
+              return;
+            }
+          }
+        } catch (err) {
+          console.warn("V3 creation error:", err);
+        }
+      }
+
+      // 1. Mail.tm Engine (100% Deliverability, Never Banned, Full HTML)
+      if (useMailTm) {
+        try {
+          const prefixes = ["premier", "speed", "fast", "agent", "cloud", "alpha", "pro", "direct"];
+          const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+          const rand = Math.floor(Math.random() * 8999 + 1000);
+          const address = `${prefix}${rand}@${mailTmDomain}`;
+          const password = "Pass_" + Math.random().toString(36).slice(-8) + "!";
+
+          const accRes = await fetch("/api-mail/accounts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ address, password })
+          });
+
+          if (accRes.ok) {
+            const tokRes = await fetch("/api-mail/token", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({ address, password })
+            });
+
+            if (tokRes.ok) {
+              const tokData = await tokRes.json();
+              const newAcc = {
+                address: address,
+                token: tokData.token,
+                password: password,
+                isMailTm: true
+              };
+
+              savedAccounts.unshift(newAcc);
+              activeAccount = newAcc;
+              saveAccounts();
+              lastAccountCreatedTs = Date.now();
+
+              updateActiveDisplay();
+              await refreshInbox(true);
+              showToast("New unbanned address generated!");
+              return;
+            }
+          } else if (accRes.status === 429) {
+            // Hit Mail.tm rate limit - seamlessly login to a standby unbanned account!
+            for (const st of STANDBY_ACCOUNTS) {
+              try {
+                const tokRes = await fetch("/api-mail/token", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                  body: JSON.stringify(st)
+                });
+                if (tokRes.ok) {
+                  const tokData = await tokRes.json();
+                  const newAcc = {
+                    address: st.address,
+                    token: tokData.token,
+                    password: st.password,
+                    isMailTm: true
+                  };
+                  savedAccounts = savedAccounts.filter(a => a.address !== newAcc.address);
+                  savedAccounts.unshift(newAcc);
+                  activeAccount = newAcc;
+                  saveAccounts();
+
+                  updateActiveDisplay();
+                  await refreshInbox(true);
+                  showToast("Switched to clean standby account!");
+                  return;
+                }
+              } catch (e) {}
+            }
+          }
+        } catch (err) {
+          console.warn("Mail.tm creation error, falling back:", err);
+        }
+      }
+
+      // 2. Clean Standby Account Fallback (@euploading.com - 100% Unbanned)
+      for (const st of STANDBY_ACCOUNTS) {
+        try {
+          const tokRes = await fetch("/api-mail/token", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(st)
+          });
+          if (tokRes.ok) {
+            const tokData = await tokRes.json();
+            const newAcc = {
+              address: st.address,
+              token: tokData.token,
+              password: st.password,
+              isMailTm: true
+            };
+            savedAccounts = savedAccounts.filter(a => a.address !== newAcc.address);
+            savedAccounts.unshift(newAcc);
+            activeAccount = newAcc;
+            saveAccounts();
+            updateActiveDisplay();
+            await refreshInbox(true);
+            return;
+          }
+        } catch (e) {}
+      }
+      document.getElementById("headerEmailDisplay").innerHTML = `<span class="text-rose-400">Connection busy. Please retry in a few seconds.</span>`;
+    }
+
+    // Track creation timestamps to inform user of Mail.tm rate limits
+    let lastAccountCreatedTs = 0;
+
+    // Custom Username Submission
+    async function submitCustomUsername() {
+      let rawUser = document.getElementById("modalCustomUsername").value.trim().toLowerCase();
+      if (!rawUser) {
+        showToast("Please enter a username.");
+        return;
+      }
+      let user = rawUser.replace(/[^a-z0-9]/g, '');
+      if (user.length < 3) {
+        showToast("Username must be at least 3 characters.");
+        return;
+      }
+
+      const selectedDomainVal = document.getElementById("modalDomainSelect") ? document.getElementById("modalDomainSelect").value : "mailtm";
+      closeModal("customModal");
+
+      // 0. Pro Cloud V3 Engine Custom Username (Instant, any custom username!)
+      if (useV3 || (selectedDomainVal && selectedDomainVal !== "mailtm")) {
+        const targetDomain = (selectedDomainVal && selectedDomainVal !== "mailtm") ? selectedDomainVal : (v3Domains[0] || mailTmDomain);
+        const targetExactV3 = `${user}@${targetDomain}`.toLowerCase();
+        const existingV3 = savedAccounts.find(a => a.address && a.address.toLowerCase() === targetExactV3 && a.isV3);
+        if (existingV3) {
+          activeAccount = existingV3;
+          saveAccounts();
+          updateActiveDisplay();
+          await refreshInbox(true);
+          showToast("Switched to: " + existingV3.address);
+          return;
+        }
+
+        document.getElementById("headerEmailDisplay").innerHTML = `<span class="flex items-center gap-1.5 text-blue-400"><span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Creating ${targetExactV3}...</span>`;
+        try {
+          const res = await fetch("/api-mail/v3/email/new", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name: user, domain: targetDomain })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.email) {
+              const newAcc = { address: data.email, token: data.token || "", isV3: true };
+              savedAccounts = savedAccounts.filter(a => a.address.toLowerCase() !== newAcc.address.toLowerCase());
+              savedAccounts.unshift(newAcc);
+              activeAccount = newAcc;
+              saveAccounts();
+              updateActiveDisplay();
+              await refreshInbox(true);
+              showToast("Ready: " + newAcc.address);
+              return;
+            }
+          }
+        } catch (err) {
+          console.error("V3 custom username error:", err);
+        }
+        updateActiveDisplay();
+        showToast("Could not create username. Please try again.");
+        return;
+      }
+
+      // 1. Check if user already created this address on this browser
+      const targetExact = `${user}@${mailTmDomain}`.toLowerCase();
+      const existing = savedAccounts.find(a => a.address && a.address.toLowerCase() === targetExact);
+      if (existing) {
+        activeAccount = existing;
+        saveAccounts();
+        updateActiveDisplay();
+        await refreshInbox(true);
+        showToast("Switched to: " + existing.address);
+        return;
+      }
+
+      document.getElementById("headerEmailDisplay").innerHTML = `<span class="flex items-center gap-1.5 text-blue-400"><span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Creating ${user}@${mailTmDomain}...</span>`;
+
+      try {
+        const standardPass = "SecurePassword123!";
+
+        // Helper to attempt Mail.tm account creation via direct API or proxy
+        async function tryMailTmEndpoint(addr, pass = standardPass) {
+          const bases = ["/api-mail", "https://api.mail.tm"];
+          for (const base of bases) {
+            try {
+              const controller = new AbortController();
+              const tid = setTimeout(() => controller.abort(), 4000);
+
+              const cRes = await fetch(`${base}/accounts`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({ address: addr, password: pass }),
+                signal: controller.signal
+              });
+              clearTimeout(tid);
+
+              if (cRes.status === 201 || cRes.ok) {
+                // Account created! Obtain token
+                const tRes = await fetch(`${base}/token`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                  body: JSON.stringify({ address: addr, password: pass })
+                });
+                if (tRes.ok) {
+                  const tData = await tRes.json();
+                  return { success: true, address: addr, token: tData.token, password: pass, isMailTm: true };
+                }
+              } else if (cRes.status === 422 || cRes.status === 409) {
+                // Address already exists on Mail.tm - try login with standard password
+                const tRes = await fetch(`${base}/token`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                  body: JSON.stringify({ address: addr, password: pass })
+                });
+                if (tRes.ok) {
+                  const tData = await tRes.json();
+                  return { success: true, address: addr, token: tData.token, password: pass, isMailTm: true };
+                }
+                return { exists: true };
+              } else if (cRes.status === 429) {
+                continue; // Try next endpoint
+              }
+            } catch (e) {}
+          }
+          return { failed: true };
+        }
+
+        // 1. Try exact requested username on Mail.tm
+        let res = await tryMailTmEndpoint(targetExact);
+
+        if (res.success) {
+          const newAcc = { address: res.address, token: res.token, password: res.password, isMailTm: true };
+          savedAccounts = savedAccounts.filter(a => a.address !== newAcc.address);
+          savedAccounts.unshift(newAcc);
+          activeAccount = newAcc;
+          saveAccounts();
+          showToast("Ready: " + res.address);
+          return;
+        }
+
+        // 2. If exact name is taken on Mail.tm by another user, try clean numbered variants
+        if (res.exists) {
+          for (let i = 0; i < 2; i++) {
+            const randSuffix = Math.floor(Math.random() * 89 + 10);
+            const candAddr = `${user}${randSuffix}@${mailTmDomain}`;
+            let vRes = await tryMailTmEndpoint(candAddr);
+            if (vRes.success) {
+              const newAcc = { address: vRes.address, token: vRes.token, password: vRes.password, isMailTm: true };
+              savedAccounts = savedAccounts.filter(a => a.address !== newAcc.address);
+              savedAccounts.unshift(newAcc);
+              activeAccount = newAcc;
+              saveAccounts();
+              showToast(`Assigned unbanned address: ${vRes.address}`);
+              return;
+            }
+          }
+        }
+
+        showToast("Rate limit reached. Please try again in 30s or use a standby @euploading.com address.");
+      } catch (err) {
+        console.error("Custom username error:", err);
+        showToast("Could not set custom username.");
+      } finally {
+        updateActiveDisplay();
+        await refreshInbox(true);
+      }
+    }
+
+
+    // Switch Account
+    async function switchAccount(key) {
+      const found = savedAccounts.find(a => (a.token === key || a.sid === key || a.address === key));
+      if (found) {
+        activeAccount = found;
+        saveAccounts();
+        updateActiveDisplay();
+        toggleAccountDropdown(false);
+        showInboxView();
+        await refreshInbox(true);
+        showToast("Switched account to " + activeAccount.address);
+      }
+    }
+
+    // Delete Active Account
+    async function deleteActiveAccount() {
+      if (!activeAccount) return;
+      if (!confirm(`Delete ${activeAccount.address}?`)) return;
+
+      const currentKey = activeAccount.token || activeAccount.sid || activeAccount.address;
+      savedAccounts = savedAccounts.filter(a => (a.token || a.sid || a.address) !== currentKey);
+      activeAccount = savedAccounts.length > 0 ? savedAccounts[0] : null;
+      saveAccounts();
+
+      if (!activeAccount) {
+        await createNewRandomAccount();
+      } else {
+        updateActiveDisplay();
+        await refreshInbox(true);
+      }
+    }
+
+    // Clear All Accounts
+    async function clearAllAccounts() {
+      if (!confirm("Clear all accounts and start fresh?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(ACTIVE_KEY);
+      savedAccounts = [];
+      activeAccount = null;
+      toggleAccountDropdown(false);
+      await createNewRandomAccount();
+    }
+
+    // Change Active Domain
+    async function changeDomain(dom) {
+      if (!activeAccount) return;
+      if (dom === "euploading.com" || dom === mailTmDomain) {
+        if (!activeAccount.isMailTm) {
+          await createNewRandomAccount();
+        }
+      } else {
+        const userPart = activeAccount.address.split('@')[0];
+        activeAccount.address = userPart + '@' + dom;
+        activeAccount.isMailTm = false;
+        saveAccounts();
+        updateActiveDisplay();
+        refreshInbox(true);
+      }
+    }
+
+    // Update Display
+    function updateActiveDisplay() {
+      if (!activeAccount) return;
+
+      document.getElementById("headerEmailDisplay").innerText = activeAccount.address;
+      document.getElementById("drawerCurrentAddress").innerText = activeAccount.address;
+      const emptyAddr = document.getElementById("emptyStateEmailAddress");
+      if (emptyAddr) emptyAddr.innerText = activeAccount.address;
+
+      const dom = (activeAccount.address.split('@')[1] || mailTmDomain).toLowerCase();
+      const domBadge = document.getElementById("domainBadge");
+      const topBadge = document.getElementById("topDomainBadgeText");
+      if (domBadge) domBadge.innerText = "@" + dom;
+      if (topBadge) topBadge.innerText = "@" + dom + " (100% Unbanned)";
+      const sel = document.getElementById("domainSelector");
+      if (sel) {
+        if (![...sel.options].some(o => o.value === dom)) {
+          const opt = document.createElement("option");
+          opt.value = dom;
+          opt.innerText = "@" + dom + ((activeAccount.isMailTm || activeAccount.isV3) ? " (100% Unbanned)" : "");
+          sel.insertBefore(opt, sel.firstChild);
+        }
+        sel.value = dom;
+      }
+
+      const initial = (activeAccount.address[0] || 'P').toUpperCase();
+      document.getElementById("profileAvatarLetter").innerText = initial;
+
+      renderDrawerAccountsList();
+      lucide.createIcons();
+    }
+
+    function renderDrawerAccountsList() {
+      const listEl = document.getElementById("drawerAccountsList");
+      if (!listEl) return;
+
+      const currentKey = activeAccount ? (activeAccount.token || activeAccount.sid || activeAccount.address) : '';
+      const others = savedAccounts.filter(a => (a.token || a.sid || a.address) !== currentKey && !isBannedDomain(a.address));
+      if (others.length === 0) {
+        listEl.innerHTML = `<div class="text-[11px] text-gray-500 py-1">No other accounts. Click "Create an account" to add more.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = others.map(acc => {
+        const char = (acc.address[0] || 'A').toUpperCase();
+        const color = getAvatarColor(char);
+        const accKey = acc.token || acc.sid || acc.address;
+        return `
+          <div
+            onclick="switchAccount('${accKey}')"
+            class="flex items-center justify-between p-2 rounded-lg hover:bg-mailtm-border/50 transition cursor-pointer group"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-6 h-6 rounded-full ${color.bg} ${color.text} font-bold text-[10px] flex items-center justify-center shrink-0">
+                ${char}
+              </div>
+              <span class="text-xs text-gray-300 group-hover:text-white font-mono truncate">${acc.address}</span>
+            </div>
+            <span class="text-[10px] text-blue-400 group-hover:underline">Switch</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Refresh Inbox
+    async function refreshInbox(showSpin = false) {
+      if (!activeAccount) return;
+
+      if (showSpin) {
+        const icon1 = document.getElementById("sideRefreshIcon");
+        const icon2 = document.getElementById("topRefreshIcon");
+        if (icon1) icon1.classList.add("animate-spin");
+        if (icon2) icon2.classList.add("animate-spin");
+      }
+
+      // 0. Pro Cloud V3 Inbox Fetch
+      if (activeAccount.isV3) {
+        try {
+          const res = await fetch(`/api-mail/v3/email/${encodeURIComponent(activeAccount.address)}/messages`);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              if (data.length > inboxMessages.length && inboxMessages.length > 0) {
+                playChime();
+                startTitleFlashing(data.length - inboxMessages.length);
+                showToast("New message received!");
+                const latestMsg = data[0];
+                triggerDesktopNotification(`Email from ${latestMsg.from || "Sender"}`, latestMsg.subject || "New email");
+              }
+
+              v3MessageCache = {};
+              inboxMessages = data.map(m => {
+                v3MessageCache[m.id] = m;
+                return {
+                  mail_id: m.id,
+                  mail_from: m.from || "Sender",
+                  mail_subject: m.subject || "(No Subject)",
+                  mail_excerpt: (m.body_text || "").replace(/\s+/g, " ").trim().slice(0, 140),
+                  mail_date: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Now",
+                  isV3: true
+                };
+              });
+              renderInbox();
+            }
+          }
+        } catch (e) {
+          console.error("V3 fetch error:", e);
+        } finally {
+          if (showSpin) {
+            const icon1 = document.getElementById("sideRefreshIcon");
+            const icon2 = document.getElementById("topRefreshIcon");
+            if (icon1) setTimeout(() => icon1.classList.remove("animate-spin"), 500);
+            if (icon2) setTimeout(() => icon2.classList.remove("animate-spin"), 500);
+          }
+        }
+        return;
+      }
+
+      // 1. Mail.tm Inbox Fetch (Full multipart HTML)
+      if (activeAccount.isMailTm && activeAccount.token) {
+        try {
+          const res = await fetch("/api-mail/messages", {
+            headers: { "Authorization": `Bearer ${activeAccount.token}`, "Accept": "application/json" }
+          });
+          const data = await res.json();
+
+          if (data && Array.isArray(data["hydra:member"] || data)) {
+            const items = data["hydra:member"] || data;
+
+            if (items.length > inboxMessages.length && inboxMessages.length > 0) {
+              playChime();
+              startTitleFlashing(items.length - inboxMessages.length);
+              showToast("New message received!");
+              const latestMsg = items[0];
+              const sFrom = (latestMsg && latestMsg.from && (latestMsg.from.name || latestMsg.from.address)) || "Sender";
+              const sSub = (latestMsg && latestMsg.subject) || "New verification email";
+              triggerDesktopNotification(`Email from ${sFrom}`, sSub);
+            }
+
+            inboxMessages = items.map(m => ({
+              mail_id: m.id,
+              mail_from: (m.from && (m.from.name || m.from.address)) || "Sender",
+              mail_subject: m.subject || "(No Subject)",
+              mail_excerpt: m.intro || "",
+              mail_date: new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              isMailTm: true
+            }));
+            renderInbox();
+          }
+        } catch (e) {
+          console.error("Mail.tm fetch error:", e);
+        } finally {
+          if (showSpin) {
+            const icon1 = document.getElementById("sideRefreshIcon");
+            const icon2 = document.getElementById("topRefreshIcon");
+            if (icon1) setTimeout(() => icon1.classList.remove("animate-spin"), 500);
+            if (icon2) setTimeout(() => icon2.classList.remove("animate-spin"), 500);
+          }
+        }
+        return;
+      }
+
+      // 2. Guerrilla Mail Fetch
+      if (activeAccount.sid) {
+        try {
+          const res = await fetch(`https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&sid_token=${encodeURIComponent(activeAccount.sid)}`);
+          const data = await res.json();
+
+          if (data && Array.isArray(data.list)) {
+            const newItems = data.list;
+
+            if (newItems.length > inboxMessages.length && inboxMessages.length > 0) {
+              playChime();
+              startTitleFlashing(newItems.length - inboxMessages.length);
+              showToast("New message received!");
+              const latestMsg = newItems[0];
+              const sFrom = (latestMsg && (latestMsg.mail_from || "Sender")) || "Sender";
+              const sSub = (latestMsg && latestMsg.mail_subject) || "New verification email";
+              triggerDesktopNotification(`Email from ${sFrom}`, sSub);
+            }
+
+            inboxMessages = newItems;
+            renderInbox();
+          } else if (data && data.auth && data.auth.success === false) {
+            await createNewRandomAccount();
+          }
+        } catch (e) {
+        } finally {
+          if (showSpin) {
+            const icon1 = document.getElementById("sideRefreshIcon");
+            const icon2 = document.getElementById("topRefreshIcon");
+            if (icon1) setTimeout(() => icon1.classList.remove("animate-spin"), 500);
+            if (icon2) setTimeout(() => icon2.classList.remove("animate-spin"), 500);
+          }
+        }
+      }
+    }
+
+    // Render Inbox List
+    function renderInbox() {
+      const container = document.getElementById("messagesListContainer");
+      const emptyState = document.getElementById("emptyInbox");
+      const countEl = document.getElementById("unreadCountBadge");
+
+      const count = inboxMessages.length;
+      countEl.innerText = `${count} message${count === 1 ? '' : 's'}`;
+
+      if (count === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      container.innerHTML = inboxMessages.map(msg => {
+        const sender = msg.mail_from || "Unknown Sender";
+        const subject = msg.mail_subject || "(No Subject)";
+        const snippet = msg.mail_excerpt || "Click to view message body...";
+        const dateStr = msg.mail_date || "Today";
+        const char = (sender[0] || 'M').toUpperCase();
+        const color = getAvatarColor(char);
+
+        return `
+          <div
+            onclick="openMessage('${msg.mail_id}')"
+            class="px-6 py-4 hover:bg-mailtm-cardHover/70 transition flex items-center justify-between gap-6 cursor-pointer group"
+          >
+            <!-- Col 1: Round Colored Avatar -->
+            <div class="w-9 h-9 rounded-full ${color.bg} ${color.text} flex items-center justify-center font-bold text-xs uppercase shrink-0 shadow">
+              ${char}
+            </div>
+
+            <!-- Col 2: Sender Info -->
+            <div class="w-48 sm:w-56 shrink-0 min-w-0">
+              <div class="font-bold text-sm text-gray-100 truncate">${sender}</div>
+              <div class="text-xs text-gray-400 truncate mt-0.5">${subject}</div>
+            </div>
+
+            <!-- Col 3: Excerpt Snippet -->
+            <div class="flex-1 min-w-0 hidden md:block">
+              <p class="text-xs text-gray-400 truncate leading-relaxed">
+                ${snippet}
+              </p>
+            </div>
+
+            <!-- Col 4: Date & Arrow -->
+            <div class="flex items-center gap-3 shrink-0 text-right">
+              <span class="text-xs font-mono text-gray-400 whitespace-nowrap">${dateStr}</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500 group-hover:text-blue-400 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Extract OTP code from text
+    function extractOtpCode(text) {
+      if (!text) return null;
+      // Patterns: "verification code: 123456", "code is 1234", "OTP: 123456", or standalone 6-digit number
+      const codeMatch = text.match(/(?:code|otp|pin|verification|password|token)[^\d\n\r]{1,10}(\b\d{4,8}\b)/i) || 
+                        text.match(/\b([0-9]{6})\b/);
+      return codeMatch ? codeMatch[1] : null;
+    }
+
+    let currentConfirmLink = null;
+
+    // Helper: Extract Confirmation Link from Email
+    function extractConfirmLink(html, text) {
+      if (!html && !text) return null;
+      if (html) {
+        try {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, "text/html");
+          const anchors = Array.from(doc.querySelectorAll("a[href]"));
+
+          // 1. High priority: text or href with confirm, verify, activate, complete
+          const high = anchors.find(a => {
+            const t = (a.innerText || "").toLowerCase();
+            const h = (a.getAttribute("href") || "").toLowerCase();
+            return (
+              t.includes("confirm") || t.includes("verify") || t.includes("activate") ||
+              t.includes("validation") || t.includes("complete") || t.includes("get started") ||
+              h.includes("confirm") || h.includes("verify") || h.includes("activate") || h.includes("token")
+            );
+          });
+          if (high) {
+            const h = high.getAttribute("href");
+            if (h && /^https?:\/\//i.test(h)) return h;
+          }
+
+          // 2. Any main link excluding unsubscribe/terms/privacy
+          for (const a of anchors) {
+            const h = a.getAttribute("href");
+            if (!h || !/^https?:\/\//i.test(h)) continue;
+            const hl = h.toLowerCase();
+            if (hl.includes("unsubscribe") || hl.includes("privacy") || hl.includes("terms") || hl.includes("facebook.com") || hl.includes("twitter.com")) continue;
+            return h;
+          }
+        } catch (e) {}
+      }
+
+      // Regex fallback
+      const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
+      const matches = (text || html || "").match(urlRegex) || [];
+      for (const u of matches) {
+        const ul = u.toLowerCase();
+        if (ul.includes("confirm") || ul.includes("verify") || ul.includes("activate") || ul.includes("token")) {
+          return u;
+        }
+      }
+      return matches.find(u => {
+        const ul = u.toLowerCase();
+        return !ul.includes("unsubscribe") && !ul.includes("privacy") && !ul.includes("terms");
+      }) || null;
+    }
+
+    // Top-level listener to open email links in full, un-sandboxed browser tabs
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "OPEN_EMAIL_LINK" && e.data.url) {
+        const newTab = window.open(e.data.url, "_blank", "noopener,noreferrer");
+        if (newTab) newTab.focus();
+      }
+    });
+
+    function renderEmailReader({ subject, sName, sAddr, dateText, bodyHtml, plainText }) {
+      document.getElementById("readerSubjectTitle").innerText = subject || "(No Subject)";
+      document.getElementById("readerSenderFrom").innerText = sName || "Sender";
+      document.getElementById("readerSenderAddress").innerText = sAddr || sName || "Sender";
+      document.getElementById("readerSenderAvatarCircle").innerText = ((sName || "M")[0] || 'M').toUpperCase();
+      document.getElementById("readerDateText").innerText = dateText || new Date().toLocaleString();
+
+      const fullContent = (subject || '') + " " + (plainText || '') + " " + (bodyHtml || '');
+      const otp = extractOtpCode(fullContent);
+      const otpBanner = document.getElementById("otpCodeBanner");
+      if (otp) {
+        currentDetectedOtp = otp;
+        document.getElementById("otpCodeText").innerText = otp;
+        otpBanner.classList.remove("hidden");
+      } else {
+        currentDetectedOtp = null;
+        otpBanner.classList.add("hidden");
+      }
+
+      const confirmLink = extractConfirmLink(bodyHtml, plainText || '');
+      const confirmBanner = document.getElementById("confirmLinkBanner");
+      if (confirmLink) {
+        currentConfirmLink = confirmLink;
+        document.getElementById("confirmLinkUrl").innerText = confirmLink;
+        document.getElementById("confirmLinkUrl").title = confirmLink;
+        confirmBanner.classList.remove("hidden");
+      } else {
+        currentConfirmLink = null;
+        confirmBanner.classList.add("hidden");
+      }
+
+      const iframe = document.getElementById("emailContentIframe");
+      iframe.removeAttribute("style");
+      iframe.onload = null;
+      iframe.srcdoc = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <base target="_blank">
+          <style>
+            body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 20px; color: #111; line-height: 1.6; margin: 0; word-break: break-word; overflow-x: auto; box-sizing: border-box; }
+            a { color: #2563eb; text-decoration: underline; cursor: pointer; }
+            img { max-width: 100%; height: auto; }
+            table { max-width: 100% !important; }
+          </style>
+        </head>
+        <body>
+          ${bodyHtml}
+          <script>
+            document.addEventListener('click', function(e) {
+              var a = e.target.closest('a');
+              if (a && a.href && /^https?:\\/\\//i.test(a.href)) {
+                e.preventDefault();
+                try {
+                  window.parent.postMessage({ type: 'OPEN_EMAIL_LINK', url: a.href }, '*');
+                } catch(err) {
+                  window.open(a.href, '_blank', 'noopener,noreferrer');
+                }
+              }
+            }, true);
+          <\/script>
+        </body>
+        </html>
+      `;
+
+      document.getElementById("inboxView").classList.add("hidden");
+      document.getElementById("readerView").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    // Open Single Message
+    async function openMessage(id) {
+      if (!activeAccount) return;
+
+      // 0. Pro Cloud V3 Open Message
+      if (activeAccount.isV3) {
+        const msg = v3MessageCache[id];
+        if (msg) {
+          openedMessage = { mail_id: msg.id, isV3: true };
+          const bodyHtml = msg.body_html || (msg.body_text ? `<pre style="white-space:pre-wrap;font-family:inherit;">${msg.body_text}</pre>` : '<p style="color:#64748b;">(No message content)</p>');
+          renderEmailReader({
+            subject: msg.subject,
+            sName: msg.from,
+            sAddr: msg.from,
+            dateText: msg.created_at ? new Date(msg.created_at).toLocaleString() : new Date().toLocaleString(),
+            bodyHtml,
+            plainText: msg.body_text || ""
+          });
+          return;
+        }
+      }
+
+      // 1. Mail.tm Open Full Rich HTML
+      if (activeAccount.isMailTm && activeAccount.token) {
+        try {
+          const res = await fetch(`/api-mail/messages/${encodeURIComponent(id)}`, {
+            headers: { "Authorization": `Bearer ${activeAccount.token}`, "Accept": "application/json" }
+          });
+          const data = await res.json();
+
+          if (data) {
+            openedMessage = { mail_id: data.id, isMailTm: true };
+
+            document.getElementById("readerSubjectTitle").innerText = data.subject || "(No Subject)";
+            const sName = (data.from && (data.from.name || data.from.address)) || "Sender";
+            const sAddr = (data.from && data.from.address) || sName;
+
+            document.getElementById("readerSenderFrom").innerText = sName;
+            document.getElementById("readerSenderAddress").innerText = sAddr;
+            document.getElementById("readerSenderAvatarCircle").innerText = (sName[0] || 'M').toUpperCase();
+            document.getElementById("readerDateText").innerText = new Date(data.createdAt).toLocaleString();
+
+            let bodyHtml = "";
+            if (Array.isArray(data.html)) {
+              bodyHtml = data.html.join('');
+            } else if (typeof data.html === 'string' && data.html.length > 0) {
+              bodyHtml = data.html;
+            } else if (data.text) {
+              bodyHtml = `<pre style="white-space:pre-wrap;font-family:inherit;">${data.text}</pre>`;
+            } else {
+              bodyHtml = '<p style="color:#64748b;">(No message content)</p>';
+            }
+
+            // OTP Detection
+            const fullContent = (data.subject || '') + " " + (data.intro || '') + " " + (data.text || '');
+            const otp = extractOtpCode(fullContent);
+            const otpBanner = document.getElementById("otpCodeBanner");
+            if (otp) {
+              currentDetectedOtp = otp;
+              document.getElementById("otpCodeText").innerText = otp;
+              otpBanner.classList.remove("hidden");
+            } else {
+              currentDetectedOtp = null;
+              otpBanner.classList.add("hidden");
+            }
+
+            // Confirmation Link Detection
+            const confirmLink = extractConfirmLink(bodyHtml, data.text || '');
+            const confirmBanner = document.getElementById("confirmLinkBanner");
+            if (confirmLink) {
+              currentConfirmLink = confirmLink;
+              document.getElementById("confirmLinkUrl").innerText = confirmLink;
+              document.getElementById("confirmLinkUrl").title = confirmLink;
+              confirmBanner.classList.remove("hidden");
+            } else {
+              currentConfirmLink = null;
+              confirmBanner.classList.add("hidden");
+            }
+
+            const iframe = document.getElementById("emailContentIframe");
+            iframe.removeAttribute("style");
+            iframe.onload = null;
+            iframe.srcdoc = `
+              <!DOCTYPE html>
+              <html>
+              <head>
+                <base target="_blank">
+                <style>
+                  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 20px; color: #111; line-height: 1.6; margin: 0; word-break: break-word; overflow-x: auto; box-sizing: border-box; }
+                  a { color: #2563eb; text-decoration: underline; cursor: pointer; }
+                  img { max-width: 100%; height: auto; }
+                  table { max-width: 100% !important; }
+                </style>
+              </head>
+              <body>
+                ${bodyHtml}
+                <script>
+                  document.addEventListener('click', function(e) {
+                    var a = e.target.closest('a');
+                    if (a && a.href && /^https?:\\/\\//i.test(a.href)) {
+                      e.preventDefault();
+                      try {
+                        window.parent.postMessage({ type: 'OPEN_EMAIL_LINK', url: a.href }, '*');
+                      } catch(err) {
+                        window.open(a.href, '_blank', 'noopener,noreferrer');
+                      }
+                    }
+                  }, true);
+                <\/script>
+              </body>
+              </html>
+            `;
+
+            document.getElementById("inboxView").classList.add("hidden");
+            document.getElementById("readerView").classList.remove("hidden");
+            lucide.createIcons();
+          }
+        } catch (e) {
+          alert("Failed to load email message.");
+        }
+        return;
+      }
+
+      // 2. Guerrilla Mail Open
+      if (activeAccount.sid) {
+        try {
+          const res = await fetch(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${encodeURIComponent(id)}&sid_token=${encodeURIComponent(activeAccount.sid)}`);
+          const data = await res.json();
+
+          if (data) {
+            openedMessage = data;
+
+            document.getElementById("readerSubjectTitle").innerText = data.mail_subject || "(No Subject)";
+            const sName = data.mail_from || "Sender";
+
+            document.getElementById("readerSenderFrom").innerText = sName;
+            document.getElementById("readerSenderAddress").innerText = sName;
+            document.getElementById("readerSenderAvatarCircle").innerText = (sName[0] || 'M').toUpperCase();
+            document.getElementById("readerDateText").innerText = data.mail_date || new Date().toLocaleString();
+
+            let bodyHtml = data.mail_body || '';
+            if (!bodyHtml || bodyHtml.trim() === '<pre></pre>' || bodyHtml.trim() === '<pre>\n</pre>') {
+              bodyHtml = data.mail_excerpt ? `<p>${data.mail_excerpt}</p>` : `<p style="color:#64748b;font-style:italic;">(No additional message content provided by sender)</p>`;
+            }
+
+            // OTP Detection
+            const fullContent = (data.mail_subject || '') + " " + (data.mail_excerpt || '') + " " + bodyHtml;
+            const otp = extractOtpCode(fullContent);
+            const otpBanner = document.getElementById("otpCodeBanner");
+            if (otp) {
+              currentDetectedOtp = otp;
+              document.getElementById("otpCodeText").innerText = otp;
+              otpBanner.classList.remove("hidden");
+            } else {
+              currentDetectedOtp = null;
+              otpBanner.classList.add("hidden");
+            }
+
+            // Confirmation Link Detection
+            const confirmLink = extractConfirmLink(bodyHtml, data.mail_excerpt || '');
+            const confirmBanner = document.getElementById("confirmLinkBanner");
+            if (confirmLink) {
+              currentConfirmLink = confirmLink;
+              document.getElementById("confirmLinkUrl").innerText = confirmLink;
+              document.getElementById("confirmLinkUrl").title = confirmLink;
+              confirmBanner.classList.remove("hidden");
+            } else {
+              currentConfirmLink = null;
+              confirmBanner.classList.add("hidden");
+            }
+
+            const iframe = document.getElementById("emailContentIframe");
+            iframe.removeAttribute("style");
+            iframe.onload = null;
+            iframe.srcdoc = `
+              <!DOCTYPE html>
+              <html>
+              <head>
+                <base target="_blank">
+                <style>
+                  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 20px; color: #111; line-height: 1.6; margin: 0; word-break: break-word; overflow-x: auto; box-sizing: border-box; }
+                  a { color: #2563eb; text-decoration: underline; cursor: pointer; }
+                  img { max-width: 100%; height: auto; }
+                  table { max-width: 100% !important; }
+                </style>
+              </head>
+              <body>
+                ${bodyHtml}
+                <script>
+                  document.addEventListener('click', function(e) {
+                    var a = e.target.closest('a');
+                    if (a && a.href && /^https?:\\/\\//i.test(a.href)) {
+                      e.preventDefault();
+                      try {
+                        window.parent.postMessage({ type: 'OPEN_EMAIL_LINK', url: a.href }, '*');
+                      } catch(err) {
+                        window.open(a.href, '_blank', 'noopener,noreferrer');
+                      }
+                    }
+                  }, true);
+                <\/script>
+              </body>
+              </html>
+            `;
+
+            document.getElementById("inboxView").classList.add("hidden");
+            document.getElementById("readerView").classList.remove("hidden");
+            lucide.createIcons();
+          }
+        } catch (e) {
+          alert("Failed to load email message.");
+        }
+      }
+    }
+
+    function openConfirmLink() {
+      if (!currentConfirmLink) return;
+      const tab = window.open(currentConfirmLink, "_blank", "noopener,noreferrer");
+      if (tab) tab.focus();
+      showToast("Opening confirmation link in new tab...");
+    }
+
+    function copyConfirmLink() {
+      if (!currentConfirmLink) return;
+      navigator.clipboard.writeText(currentConfirmLink).then(() => {
+        showToast("Confirmation link copied to clipboard!");
+      });
+    }
+
+    function copyOtpCode() {
+      if (!currentDetectedOtp) return;
+      navigator.clipboard.writeText(currentDetectedOtp).then(() => {
+        showToast("Verification code copied: " + currentDetectedOtp);
+      });
+    }
+
+    function showInboxView() {
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("inboxView").classList.remove("hidden");
+      openedMessage = null;
+      lucide.createIcons();
+      refreshInbox(false);
+    }
+
+    async function deleteCurrentOpenedMessage() {
+      if (!openedMessage || !activeAccount) return;
+      if (!confirm("Delete this message?")) return;
+
+      if (openedMessage.isV3 && activeAccount.token) {
+        try {
+          await fetch(`/api-mail/v3/message/${encodeURIComponent(openedMessage.mail_id)}`, {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: activeAccount.token })
+          });
+          inboxMessages = inboxMessages.filter(m => m.mail_id !== openedMessage.mail_id);
+          showInboxView();
+          renderInbox();
+          showToast("Message deleted");
+        } catch {}
+        return;
+      }
+
+      if (openedMessage.isMailTm && activeAccount.token) {
+        try {
+          await fetch(`/api-mail/messages/${encodeURIComponent(openedMessage.mail_id)}`, {
+            method: "DELETE",
+            headers: { "Authorization": `Bearer ${activeAccount.token}` }
+          });
+          inboxMessages = inboxMessages.filter(m => m.mail_id !== openedMessage.mail_id);
+          showInboxView();
+          renderInbox();
+          showToast("Message deleted");
+        } catch {}
+        return;
+      }
+
+      try {
+        await fetch(`https://api.guerrillamail.com/ajax.php?f=del_email&email_ids[]=${encodeURIComponent(openedMessage.mail_id)}&sid_token=${encodeURIComponent(activeAccount.sid)}`);
+        inboxMessages = inboxMessages.filter(m => m.mail_id !== openedMessage.mail_id);
+        showInboxView();
+        renderInbox();
+        showToast("Message deleted");
+      } catch {}
+    }
+
+    function copyActiveEmail() {
+      if (!activeAccount || !activeAccount.address) return;
+      
+      const copySuccess = () => {
+        const toast = document.getElementById("copiedToast");
+        if (toast) {
+          toast.classList.remove("hidden");
+          setTimeout(() => toast.classList.add("hidden"), 2000);
+        }
+        showToast("Address copied to clipboard!");
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activeAccount.address).then(copySuccess).catch(() => {
+          fallbackCopy(activeAccount.address, copySuccess);
+        });
+      } else {
+        fallbackCopy(activeAccount.address, copySuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const input = document.createElement("input");
+      input.value = text;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.focus();
+      input.select();
+      try {
+        document.execCommand("copy");
+        if (callback) callback();
+      } catch (e) {}
+      document.body.removeChild(input);
+    }
+
+    function toggleAccountDropdown(forceState) {
+      const drawer = document.getElementById("accountDrawer");
+      if (typeof forceState === "boolean") {
+        if (forceState) drawer.classList.remove("hidden");
+        else drawer.classList.add("hidden");
+      } else {
+        drawer.classList.toggle("hidden");
+      }
+    }
+
+    function openCustomModal() {
+      toggleAccountDropdown(false);
+      const opt = document.getElementById("modalOptMailTm");
+      if (opt) opt.innerText = "@" + mailTmDomain + " (100% Unbanned)";
+      document.getElementById("customModal").classList.remove("hidden");
+      document.getElementById("modalCustomUsername").focus();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
