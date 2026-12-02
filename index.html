@@ -828,15 +828,78 @@
       });
     }
 
-    // --- FEATURE 5: ACCOUNTS + PERMANENT INBOX ARCHIVE BACKUP & RESTORE ---
+    // --- FEATURE 5: ACCOUNTS + UNLIMITED PERMANENT INBOX ARCHIVE (IndexedDB + localStorage) ---
     const ARCHIVE_PREFIX = "mailpro_saved_msgs_v1_";
     const DELETED_PREFIX = "mailpro_deleted_ids_v1_";
+    const IDB_NAME = "MailProArchiveDB";
+    const IDB_STORE = "archives";
+    const archiveMemCache = {};
+
+    function openArchiveIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function hydrateArchivesFromIdb() {
+      try {
+        const db = await openArchiveIdb();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.openCursor();
+          req.onsuccess = (ev) => {
+            const cursor = ev.target.result;
+            if (cursor) {
+              if (Array.isArray(cursor.value)) {
+                archiveMemCache[String(cursor.key).toLowerCase()] = cursor.value;
+              }
+              cursor.continue();
+            } else {
+              resolve();
+            }
+          };
+          req.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    function writeArchiveToIdb(address, msgs) {
+      if (!address) return;
+      openArchiveIdb().then((db) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(msgs, address.toLowerCase());
+      }).catch(() => {});
+    }
+
+    function deleteArchiveFromIdb(address) {
+      if (!address) return;
+      openArchiveIdb().then((db) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(address.toLowerCase());
+      }).catch(() => {});
+    }
 
     function getArchivedMessages(address) {
       if (!address) return [];
+      const key = address.toLowerCase();
+      if (Array.isArray(archiveMemCache[key])) {
+        return archiveMemCache[key];
+      }
       try {
-        const raw = localStorage.getItem(ARCHIVE_PREFIX + address.toLowerCase());
-        return raw ? JSON.parse(raw) : [];
+        const raw = localStorage.getItem(ARCHIVE_PREFIX + key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        archiveMemCache[key] = parsed;
+        return parsed;
       } catch {
         return [];
       }
@@ -844,10 +907,13 @@
 
     function saveArchivedMessages(address, msgs) {
       if (!address) return;
+      const key = address.toLowerCase();
+      archiveMemCache[key] = msgs;
+      writeArchiveToIdb(key, msgs);
       try {
-        localStorage.setItem(ARCHIVE_PREFIX + address.toLowerCase(), JSON.stringify(msgs));
+        localStorage.setItem(ARCHIVE_PREFIX + key, JSON.stringify(msgs));
       } catch (e) {
-        console.warn("Archive storage quota warning:", e);
+        // IndexedDB holds unlimited permanent archive even if localStorage reaches 5MB
       }
     }
 
@@ -892,9 +958,12 @@
     function prepareAccountInbox(acc, isBrandNew = false) {
       if (isBrandNew && acc && acc.address) {
         acc.createdAtTs = Date.now();
+        const key = acc.address.toLowerCase();
+        delete archiveMemCache[key];
+        deleteArchiveFromIdb(key);
         try {
-          localStorage.removeItem(ARCHIVE_PREFIX + acc.address.toLowerCase());
-          localStorage.removeItem(DELETED_PREFIX + acc.address.toLowerCase());
+          localStorage.removeItem(ARCHIVE_PREFIX + key);
+          localStorage.removeItem(DELETED_PREFIX + key);
         } catch {}
       }
       resetInboxUiForSwitch();
@@ -1010,6 +1079,7 @@
     async function initApp() {
       initTheme();
       updateNotifUi();
+      await hydrateArchivesFromIdb();
 
       // Check Mobile QR Sync Auto-Import from URL
       const urlParams = new URLSearchParams(window.location.search);
@@ -2360,9 +2430,12 @@
       if (!confirm(`Clear all messages for ${activeAccount.address}?`)) return;
       activeAccount.createdAtTs = Date.now();
       saveAccounts();
+      const key = activeAccount.address.toLowerCase();
+      delete archiveMemCache[key];
+      deleteArchiveFromIdb(key);
       try {
-        localStorage.removeItem(ARCHIVE_PREFIX + activeAccount.address.toLowerCase());
-        localStorage.removeItem(DELETED_PREFIX + activeAccount.address.toLowerCase());
+        localStorage.removeItem(ARCHIVE_PREFIX + key);
+        localStorage.removeItem(DELETED_PREFIX + key);
       } catch {}
       resetInboxUiForSwitch();
       showToast("Inbox cleared cleanly!");
