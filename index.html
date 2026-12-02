@@ -870,7 +870,29 @@
       });
     }
 
-    function mergeAndPersistMessages(address, incomingList) {
+    function resetInboxUiForSwitch() {
+      inboxMessages = [];
+      v3MessageCache = {};
+      openedMessage = null;
+      const readerView = document.getElementById("readerView");
+      const inboxView = document.getElementById("inboxView");
+      if (readerView) readerView.classList.add("hidden");
+      if (inboxView) inboxView.classList.remove("hidden");
+      renderInbox();
+    }
+
+    function prepareAccountInbox(acc, isBrandNew = false) {
+      if (isBrandNew && acc && acc.address) {
+        acc.createdAtTs = Date.now();
+        try {
+          localStorage.removeItem(ARCHIVE_PREFIX + acc.address.toLowerCase());
+          localStorage.removeItem(DELETED_PREFIX + acc.address.toLowerCase());
+        } catch {}
+      }
+      resetInboxUiForSwitch();
+    }
+
+    function mergeAndPersistMessages(address, incomingList, minCreatedTs = 0) {
       const deleted = getDeletedIds(address);
       const existing = getArchivedMessages(address);
       const byId = new Map();
@@ -886,6 +908,12 @@
 
       for (const m of incomingList) {
         if (!m || !m.id || deleted.has(String(m.id))) continue;
+        if (minCreatedTs > 0) {
+          const msgTs = new Date(m.created_at || m.createdAt || 0).getTime() || 0;
+          if (msgTs > 0 && msgTs < (minCreatedTs - 15000)) {
+            continue; // Ignore pre-existing emails from other users before this email was created
+          }
+        }
         const key = String(m.id);
         const prev = byId.get(key);
         if (!prev) {
@@ -1158,14 +1186,14 @@
       // 0. Pro Cloud V3 Engine (Unbanned .com domains on Vercel, zero rate limits)
       if (useV3) {
         try {
-          const prefixes = ["harun", "premier", "agent", "cloud", "seo", "pro", "direct"];
+          const prefixes = ["mail", "inbox", "harun", "pro", "user", "box", "desk"];
           const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-          const rand = Math.floor(Math.random() * 8999 + 1000);
+          const uniqueSuffix = Math.random().toString(36).slice(2, 6) + Math.floor(Math.random() * 899 + 100);
           const domain = v3Domains[Math.floor(Math.random() * v3Domains.length)] || mailTmDomain;
           const res = await fetch("/api-mail/v3/email/new", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ name: `${prefix}${rand}`, domain })
+            body: JSON.stringify({ name: `${prefix}${uniqueSuffix}`, domain })
           });
           if (res.ok) {
             const data = await res.json();
@@ -1175,13 +1203,14 @@
                 token: data.token || "",
                 isV3: true
               };
+              prepareAccountInbox(newAcc, true);
               savedAccounts = savedAccounts.filter(a => a.address.toLowerCase() !== newAcc.address.toLowerCase());
               savedAccounts.unshift(newAcc);
               activeAccount = newAcc;
               saveAccounts();
               updateActiveDisplay();
               await refreshInbox(true);
-              showToast("New unbanned address: " + newAcc.address);
+              showToast("New clean address: " + newAcc.address);
               return;
             }
           }
@@ -1321,6 +1350,7 @@
         const existingV3 = savedAccounts.find(a => a.address && a.address.toLowerCase() === targetExactV3 && a.isV3);
         if (existingV3) {
           activeAccount = existingV3;
+          resetInboxUiForSwitch();
           saveAccounts();
           updateActiveDisplay();
           await refreshInbox(true);
@@ -1339,6 +1369,7 @@
             const data = await res.json();
             if (data && data.email) {
               const newAcc = { address: data.email, token: data.token || "", isV3: true };
+              prepareAccountInbox(newAcc, true);
               savedAccounts = savedAccounts.filter(a => a.address.toLowerCase() !== newAcc.address.toLowerCase());
               savedAccounts.unshift(newAcc);
               activeAccount = newAcc;
@@ -1468,11 +1499,10 @@
       const found = savedAccounts.find(a => (a.token === key || a.sid === key || a.address === key));
       if (found) {
         activeAccount = found;
-        inboxMessages = [];
+        resetInboxUiForSwitch();
         saveAccounts();
         updateActiveDisplay();
         toggleAccountDropdown(false);
-        showInboxView();
         await refreshInbox(true);
         showToast("Switched account to " + activeAccount.address);
       }
@@ -1486,6 +1516,7 @@
       const currentKey = activeAccount.token || activeAccount.sid || activeAccount.address;
       savedAccounts = savedAccounts.filter(a => (a.token || a.sid || a.address) !== currentKey);
       activeAccount = savedAccounts.length > 0 ? savedAccounts[0] : null;
+      resetInboxUiForSwitch();
       saveAccounts();
 
       if (!activeAccount) {
@@ -1503,6 +1534,7 @@
       localStorage.removeItem(ACTIVE_KEY);
       savedAccounts = [];
       activeAccount = null;
+      resetInboxUiForSwitch();
       toggleAccountDropdown(false);
       await createNewRandomAccount();
     }
@@ -1599,12 +1631,15 @@
         if (icon2) icon2.classList.add("animate-spin");
       }
 
-      // 0. Pro Cloud V3 Inbox Fetch (Newest First + Permanent Local Archive)
+      // 0. Pro Cloud V3 Inbox Fetch (Newest First + Permanent Local Archive + Strict Isolation)
       if (activeAccount.isV3) {
+        const targetAddress = activeAccount.address;
+        const minCreatedTs = activeAccount.createdAtTs || 0;
         const hadExistingCount = inboxMessages.length;
         try {
           let incoming = [];
-          const res = await fetch(`/api-mail/v3/email/${encodeURIComponent(activeAccount.address)}/messages`);
+          const res = await fetch(`/api-mail/v3/email/${encodeURIComponent(targetAddress)}/messages`);
+          if (!activeAccount || activeAccount.address !== targetAddress) return;
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data)) {
@@ -1612,7 +1647,8 @@
             }
           }
 
-          const { merged, newlyArrivedCount, newestNewMsg } = mergeAndPersistMessages(activeAccount.address, incoming);
+          const { merged, newlyArrivedCount, newestNewMsg } = mergeAndPersistMessages(targetAddress, incoming, minCreatedTs);
+          if (!activeAccount || activeAccount.address !== targetAddress) return;
 
           if (newlyArrivedCount > 0 && hadExistingCount > 0) {
             playChime();
