@@ -312,6 +312,14 @@
 
           <div class="flex items-center gap-2">
             <button
+              onclick="clearCurrentInboxMessages()"
+              title="Clear all messages in this inbox"
+              class="p-1.5 text-rose-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/15 transition cursor-pointer flex items-center gap-1 text-xs mr-1"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Clear Inbox</span>
+            </button>
+            <button
               onclick="refreshInbox(true)"
               title="Refresh inbox"
               class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-mailtm-border/40 transition cursor-pointer flex items-center gap-1.5 text-xs"
@@ -1645,6 +1653,25 @@
             if (Array.isArray(data)) {
               incoming = data;
             }
+          } else if (res.status === 400 || res.status === 404) {
+            // Auto-renew expired V3 address on upstream server so saved addresses keep receiving emails forever
+            const [namePart, domPart] = targetAddress.split("@");
+            if (namePart && domPart) {
+              try {
+                const renewRes = await fetch("/api-mail/v3/email/new", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                  body: JSON.stringify({ name: namePart, domain: domPart })
+                });
+                if (renewRes.ok) {
+                  const renewData = await renewRes.json();
+                  if (renewData && renewData.token && activeAccount && activeAccount.address === targetAddress) {
+                    activeAccount.token = renewData.token;
+                    saveAccounts();
+                  }
+                }
+              } catch {}
+            }
           }
 
           const { merged, newlyArrivedCount, newestNewMsg } = mergeAndPersistMessages(targetAddress, incoming, minCreatedTs);
@@ -2326,6 +2353,19 @@
       } else {
         fallbackCopy(activeAccount.address, copySuccess);
       }
+    }
+
+    function clearCurrentInboxMessages() {
+      if (!activeAccount || !activeAccount.address) return;
+      if (!confirm(`Clear all messages for ${activeAccount.address}?`)) return;
+      activeAccount.createdAtTs = Date.now();
+      saveAccounts();
+      try {
+        localStorage.removeItem(ARCHIVE_PREFIX + activeAccount.address.toLowerCase());
+        localStorage.removeItem(DELETED_PREFIX + activeAccount.address.toLowerCase());
+      } catch {}
+      resetInboxUiForSwitch();
+      showToast("Inbox cleared cleanly!");
     }
 
     function fallbackCopy(text, callback) {
