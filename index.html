@@ -820,13 +820,102 @@
       });
     }
 
-    // --- FEATURE 5: ACCOUNTS BACKUP & RESTORE (EXPORT / IMPORT) ---
+    // --- FEATURE 5: ACCOUNTS + PERMANENT INBOX ARCHIVE BACKUP & RESTORE ---
+    const ARCHIVE_PREFIX = "mailpro_saved_msgs_v1_";
+    const DELETED_PREFIX = "mailpro_deleted_ids_v1_";
+
+    function getArchivedMessages(address) {
+      if (!address) return [];
+      try {
+        const raw = localStorage.getItem(ARCHIVE_PREFIX + address.toLowerCase());
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveArchivedMessages(address, msgs) {
+      if (!address) return;
+      try {
+        localStorage.setItem(ARCHIVE_PREFIX + address.toLowerCase(), JSON.stringify(msgs));
+      } catch (e) {
+        console.warn("Archive storage quota warning:", e);
+      }
+    }
+
+    function getDeletedIds(address) {
+      if (!address) return new Set();
+      try {
+        const raw = localStorage.getItem(DELETED_PREFIX + address.toLowerCase());
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markIdDeleted(address, id) {
+      if (!address || !id) return;
+      const set = getDeletedIds(address);
+      set.add(String(id));
+      try {
+        localStorage.setItem(DELETED_PREFIX + address.toLowerCase(), JSON.stringify([...set]));
+      } catch {}
+    }
+
+    function sortNewestFirst(list) {
+      return [...list].sort((a, b) => {
+        const ta = new Date(a.created_at || a.createdAt || 0).getTime() || 0;
+        const tb = new Date(b.created_at || b.createdAt || 0).getTime() || 0;
+        return tb - ta;
+      });
+    }
+
+    function mergeAndPersistMessages(address, incomingList) {
+      const deleted = getDeletedIds(address);
+      const existing = getArchivedMessages(address);
+      const byId = new Map();
+
+      for (const m of existing) {
+        if (m && m.id && !deleted.has(String(m.id))) {
+          byId.set(String(m.id), m);
+        }
+      }
+
+      let newlyArrivedCount = 0;
+      let newestNewMsg = null;
+
+      for (const m of incomingList) {
+        if (!m || !m.id || deleted.has(String(m.id))) continue;
+        const key = String(m.id);
+        const prev = byId.get(key);
+        if (!prev) {
+          newlyArrivedCount++;
+          newestNewMsg = m;
+          byId.set(key, m);
+        } else {
+          // Preserve cached full html/body fields if already stored
+          byId.set(key, { ...m, body_html: m.body_html || prev.body_html, body_text: m.body_text || prev.body_text, html: m.html || prev.html, text: m.text || prev.text });
+        }
+      }
+
+      const sorted = sortNewestFirst(Array.from(byId.values()));
+      saveArchivedMessages(address, sorted);
+      return { merged: sorted, newlyArrivedCount, newestNewMsg };
+    }
+
     function exportAccountsBackup() {
       if (!savedAccounts || savedAccounts.length === 0) {
         showToast("No accounts to export.");
         return;
       }
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(savedAccounts, null, 2));
+      const archives = {};
+      for (const acc of savedAccounts) {
+        if (acc && acc.address) {
+          archives[acc.address.toLowerCase()] = getArchivedMessages(acc.address);
+        }
+      }
+      const backupObj = { accounts: savedAccounts, archives };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
       const downloadAnchor = document.createElement("a");
       const dateStr = new Date().toISOString().split("T")[0];
       downloadAnchor.setAttribute("href", dataStr);
@@ -834,7 +923,7 @@
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      showToast(`Exported ${savedAccounts.length} account(s) backup!`);
+      showToast(`Exported ${savedAccounts.length} account(s) + saved emails!`);
     }
 
     function importAccountsBackup(event) {
@@ -844,13 +933,23 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported) && imported.length > 0) {
+          const parsed = JSON.parse(e.target.result);
+          const imported = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.accounts) ? parsed.accounts : []);
+          const archives = (!Array.isArray(parsed) && parsed && parsed.archives) ? parsed.archives : null;
+
+          if (imported.length > 0) {
             let addedCount = 0;
             for (const acc of imported) {
               if (acc.address && !savedAccounts.some(a => a.address.toLowerCase() === acc.address.toLowerCase())) {
                 savedAccounts.push(acc);
                 addedCount++;
+              }
+            }
+            if (archives) {
+              for (const [addr, msgs] of Object.entries(archives)) {
+                if (Array.isArray(msgs) && msgs.length > 0) {
+                  mergeAndPersistMessages(addr, msgs);
+                }
               }
             }
             if (!activeAccount && savedAccounts.length > 0) {
@@ -1369,6 +1468,7 @@
       const found = savedAccounts.find(a => (a.token === key || a.sid === key || a.address === key));
       if (found) {
         activeAccount = found;
+        inboxMessages = [];
         saveAccounts();
         updateActiveDisplay();
         toggleAccountDropdown(false);
@@ -1499,36 +1599,42 @@
         if (icon2) icon2.classList.add("animate-spin");
       }
 
-      // 0. Pro Cloud V3 Inbox Fetch
+      // 0. Pro Cloud V3 Inbox Fetch (Newest First + Permanent Local Archive)
       if (activeAccount.isV3) {
+        const hadExistingCount = inboxMessages.length;
         try {
+          let incoming = [];
           const res = await fetch(`/api-mail/v3/email/${encodeURIComponent(activeAccount.address)}/messages`);
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data)) {
-              if (data.length > inboxMessages.length && inboxMessages.length > 0) {
-                playChime();
-                startTitleFlashing(data.length - inboxMessages.length);
-                showToast("New message received!");
-                const latestMsg = data[0];
-                triggerDesktopNotification(`Email from ${latestMsg.from || "Sender"}`, latestMsg.subject || "New email");
-              }
-
-              v3MessageCache = {};
-              inboxMessages = data.map(m => {
-                v3MessageCache[m.id] = m;
-                return {
-                  mail_id: m.id,
-                  mail_from: m.from || "Sender",
-                  mail_subject: m.subject || "(No Subject)",
-                  mail_excerpt: (m.body_text || "").replace(/\s+/g, " ").trim().slice(0, 140),
-                  mail_date: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Now",
-                  isV3: true
-                };
-              });
-              renderInbox();
+              incoming = data;
             }
           }
+
+          const { merged, newlyArrivedCount, newestNewMsg } = mergeAndPersistMessages(activeAccount.address, incoming);
+
+          if (newlyArrivedCount > 0 && hadExistingCount > 0) {
+            playChime();
+            startTitleFlashing(newlyArrivedCount);
+            showToast("New message received!");
+            const notifyMsg = newestNewMsg || merged[0];
+            triggerDesktopNotification(`Email from ${(notifyMsg && notifyMsg.from) || "Sender"}`, (notifyMsg && notifyMsg.subject) || "New email");
+          }
+
+          v3MessageCache = {};
+          inboxMessages = merged.map(m => {
+            v3MessageCache[m.id] = m;
+            return {
+              mail_id: m.id,
+              mail_from: m.from || "Sender",
+              mail_subject: m.subject || "(No Subject)",
+              mail_excerpt: (m.body_text || "").replace(/\s+/g, " ").trim().slice(0, 140),
+              mail_date: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Now",
+              isV3: true
+            };
+          });
+          renderInbox();
         } catch (e) {
           console.error("V3 fetch error:", e);
         } finally {
@@ -1542,37 +1648,40 @@
         return;
       }
 
-      // 1. Mail.tm Inbox Fetch (Full multipart HTML)
+      // 1. Mail.tm Inbox Fetch (Newest First + Permanent Local Archive)
       if (activeAccount.isMailTm && activeAccount.token) {
+        const hadExistingCount = inboxMessages.length;
         try {
+          let items = [];
           const res = await fetch("/api-mail/messages", {
             headers: { "Authorization": `Bearer ${activeAccount.token}`, "Accept": "application/json" }
           });
           const data = await res.json();
-
           if (data && Array.isArray(data["hydra:member"] || data)) {
-            const items = data["hydra:member"] || data;
-
-            if (items.length > inboxMessages.length && inboxMessages.length > 0) {
-              playChime();
-              startTitleFlashing(items.length - inboxMessages.length);
-              showToast("New message received!");
-              const latestMsg = items[0];
-              const sFrom = (latestMsg && latestMsg.from && (latestMsg.from.name || latestMsg.from.address)) || "Sender";
-              const sSub = (latestMsg && latestMsg.subject) || "New verification email";
-              triggerDesktopNotification(`Email from ${sFrom}`, sSub);
-            }
-
-            inboxMessages = items.map(m => ({
-              mail_id: m.id,
-              mail_from: (m.from && (m.from.name || m.from.address)) || "Sender",
-              mail_subject: m.subject || "(No Subject)",
-              mail_excerpt: m.intro || "",
-              mail_date: new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              isMailTm: true
-            }));
-            renderInbox();
+            items = data["hydra:member"] || data;
           }
+
+          const { merged, newlyArrivedCount, newestNewMsg } = mergeAndPersistMessages(activeAccount.address, items);
+
+          if (newlyArrivedCount > 0 && hadExistingCount > 0) {
+            playChime();
+            startTitleFlashing(newlyArrivedCount);
+            showToast("New message received!");
+            const latestMsg = newestNewMsg || merged[0];
+            const sFrom = (latestMsg && latestMsg.from && (latestMsg.from.name || latestMsg.from.address)) || "Sender";
+            const sSub = (latestMsg && latestMsg.subject) || "New verification email";
+            triggerDesktopNotification(`Email from ${sFrom}`, sSub);
+          }
+
+          inboxMessages = merged.map(m => ({
+            mail_id: m.id,
+            mail_from: (m.from && (m.from.name || m.from.address)) || "Sender",
+            mail_subject: m.subject || "(No Subject)",
+            mail_excerpt: m.intro || "",
+            mail_date: new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            isMailTm: true
+          }));
+          renderInbox();
         } catch (e) {
           console.error("Mail.tm fetch error:", e);
         } finally {
@@ -1825,9 +1934,9 @@
     async function openMessage(id) {
       if (!activeAccount) return;
 
-      // 0. Pro Cloud V3 Open Message
+      // 0. Pro Cloud V3 Open Message (with Permanent Local Archive fallback)
       if (activeAccount.isV3) {
-        const msg = v3MessageCache[id];
+        const msg = v3MessageCache[id] || getArchivedMessages(activeAccount.address).find(m => String(m.id) === String(id));
         if (msg) {
           openedMessage = { mail_id: msg.id, isV3: true };
           const bodyHtml = msg.body_html || (msg.body_text ? `<pre style="white-space:pre-wrap;font-family:inherit;">${msg.body_text}</pre>` : '<p style="color:#64748b;">(No message content)</p>');
@@ -1843,102 +1952,49 @@
         }
       }
 
-      // 1. Mail.tm Open Full Rich HTML
+      // 1. Mail.tm Open Full Rich HTML (with Permanent Local Archive fallback)
       if (activeAccount.isMailTm && activeAccount.token) {
-        try {
-          const res = await fetch(`/api-mail/messages/${encodeURIComponent(id)}`, {
-            headers: { "Authorization": `Bearer ${activeAccount.token}`, "Accept": "application/json" }
-          });
-          const data = await res.json();
-
-          if (data) {
-            openedMessage = { mail_id: data.id, isMailTm: true };
-
-            document.getElementById("readerSubjectTitle").innerText = data.subject || "(No Subject)";
-            const sName = (data.from && (data.from.name || data.from.address)) || "Sender";
-            const sAddr = (data.from && data.from.address) || sName;
-
-            document.getElementById("readerSenderFrom").innerText = sName;
-            document.getElementById("readerSenderAddress").innerText = sAddr;
-            document.getElementById("readerSenderAvatarCircle").innerText = (sName[0] || 'M').toUpperCase();
-            document.getElementById("readerDateText").innerText = new Date(data.createdAt).toLocaleString();
-
-            let bodyHtml = "";
-            if (Array.isArray(data.html)) {
-              bodyHtml = data.html.join('');
-            } else if (typeof data.html === 'string' && data.html.length > 0) {
-              bodyHtml = data.html;
-            } else if (data.text) {
-              bodyHtml = `<pre style="white-space:pre-wrap;font-family:inherit;">${data.text}</pre>`;
-            } else {
-              bodyHtml = '<p style="color:#64748b;">(No message content)</p>';
+        const cachedTm = getArchivedMessages(activeAccount.address).find(m => String(m.id) === String(id));
+        let data = null;
+        if (cachedTm && (cachedTm.html || cachedTm.text)) {
+          data = cachedTm;
+        } else {
+          try {
+            const res = await fetch(`/api-mail/messages/${encodeURIComponent(id)}`, {
+              headers: { "Authorization": `Bearer ${activeAccount.token}`, "Accept": "application/json" }
+            });
+            if (res.ok) {
+              data = await res.json();
+              if (data && data.id) {
+                mergeAndPersistMessages(activeAccount.address, [data]);
+              }
             }
+          } catch {}
+        }
 
-            // OTP Detection
-            const fullContent = (data.subject || '') + " " + (data.intro || '') + " " + (data.text || '');
-            const otp = extractOtpCode(fullContent);
-            const otpBanner = document.getElementById("otpCodeBanner");
-            if (otp) {
-              currentDetectedOtp = otp;
-              document.getElementById("otpCodeText").innerText = otp;
-              otpBanner.classList.remove("hidden");
-            } else {
-              currentDetectedOtp = null;
-              otpBanner.classList.add("hidden");
-            }
-
-            // Confirmation Link Detection
-            const confirmLink = extractConfirmLink(bodyHtml, data.text || '');
-            const confirmBanner = document.getElementById("confirmLinkBanner");
-            if (confirmLink) {
-              currentConfirmLink = confirmLink;
-              document.getElementById("confirmLinkUrl").innerText = confirmLink;
-              document.getElementById("confirmLinkUrl").title = confirmLink;
-              confirmBanner.classList.remove("hidden");
-            } else {
-              currentConfirmLink = null;
-              confirmBanner.classList.add("hidden");
-            }
-
-            const iframe = document.getElementById("emailContentIframe");
-            iframe.removeAttribute("style");
-            iframe.onload = null;
-            iframe.srcdoc = `
-              <!DOCTYPE html>
-              <html>
-              <head>
-                <base target="_blank">
-                <style>
-                  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 20px; color: #111; line-height: 1.6; margin: 0; word-break: break-word; overflow-x: auto; box-sizing: border-box; }
-                  a { color: #2563eb; text-decoration: underline; cursor: pointer; }
-                  img { max-width: 100%; height: auto; }
-                  table { max-width: 100% !important; }
-                </style>
-              </head>
-              <body>
-                ${bodyHtml}
-                <script>
-                  document.addEventListener('click', function(e) {
-                    var a = e.target.closest('a');
-                    if (a && a.href && /^https?:\\/\\//i.test(a.href)) {
-                      e.preventDefault();
-                      try {
-                        window.parent.postMessage({ type: 'OPEN_EMAIL_LINK', url: a.href }, '*');
-                      } catch(err) {
-                        window.open(a.href, '_blank', 'noopener,noreferrer');
-                      }
-                    }
-                  }, true);
-                <\/script>
-              </body>
-              </html>
-            `;
-
-            document.getElementById("inboxView").classList.add("hidden");
-            document.getElementById("readerView").classList.remove("hidden");
-            lucide.createIcons();
+        if (data) {
+          openedMessage = { mail_id: data.id, isMailTm: true };
+          const sName = (data.from && (data.from.name || data.from.address)) || "Sender";
+          const sAddr = (data.from && data.from.address) || sName;
+          let bodyHtml = "";
+          if (Array.isArray(data.html)) {
+            bodyHtml = data.html.join('');
+          } else if (typeof data.html === 'string' && data.html.length > 0) {
+            bodyHtml = data.html;
+          } else if (data.text) {
+            bodyHtml = `<pre style="white-space:pre-wrap;font-family:inherit;">${data.text}</pre>`;
+          } else {
+            bodyHtml = '<p style="color:#64748b;">(No message content)</p>';
           }
-        } catch (e) {
+          renderEmailReader({
+            subject: data.subject,
+            sName,
+            sAddr,
+            dateText: new Date(data.createdAt).toLocaleString(),
+            bodyHtml,
+            plainText: (data.intro || '') + " " + (data.text || '')
+          });
+        } else {
           alert("Failed to load email message.");
         }
         return;
@@ -2069,32 +2125,40 @@
       if (!openedMessage || !activeAccount) return;
       if (!confirm("Delete this message?")) return;
 
-      if (openedMessage.isV3 && activeAccount.token) {
-        try {
-          await fetch(`/api-mail/v3/message/${encodeURIComponent(openedMessage.mail_id)}`, {
-            method: "DELETE",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token: activeAccount.token })
-          });
-          inboxMessages = inboxMessages.filter(m => m.mail_id !== openedMessage.mail_id);
-          showInboxView();
-          renderInbox();
-          showToast("Message deleted");
-        } catch {}
+      if (openedMessage.isV3) {
+        const delId = openedMessage.mail_id;
+        markIdDeleted(activeAccount.address, delId);
+        saveArchivedMessages(activeAccount.address, getArchivedMessages(activeAccount.address).filter(m => String(m.id) !== String(delId)));
+        if (activeAccount.token) {
+          try {
+            await fetch(`/api-mail/v3/message/${encodeURIComponent(delId)}`, {
+              method: "DELETE",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ token: activeAccount.token })
+            });
+          } catch {}
+        }
+        inboxMessages = inboxMessages.filter(m => String(m.mail_id) !== String(delId));
+        showInboxView();
+        renderInbox();
+        showToast("Message deleted permanently");
         return;
       }
 
       if (openedMessage.isMailTm && activeAccount.token) {
+        const delId = openedMessage.mail_id;
+        markIdDeleted(activeAccount.address, delId);
+        saveArchivedMessages(activeAccount.address, getArchivedMessages(activeAccount.address).filter(m => String(m.id) !== String(delId)));
         try {
-          await fetch(`/api-mail/messages/${encodeURIComponent(openedMessage.mail_id)}`, {
+          await fetch(`/api-mail/messages/${encodeURIComponent(delId)}`, {
             method: "DELETE",
             headers: { "Authorization": `Bearer ${activeAccount.token}` }
           });
-          inboxMessages = inboxMessages.filter(m => m.mail_id !== openedMessage.mail_id);
-          showInboxView();
-          renderInbox();
-          showToast("Message deleted");
         } catch {}
+        inboxMessages = inboxMessages.filter(m => String(m.mail_id) !== String(delId));
+        showInboxView();
+        renderInbox();
+        showToast("Message deleted permanently");
         return;
       }
 
