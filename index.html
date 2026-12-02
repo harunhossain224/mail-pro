@@ -1631,6 +1631,7 @@
               mail_subject: m.subject || "(No Subject)",
               mail_excerpt: (m.body_text || "").replace(/\s+/g, " ").trim().slice(0, 140),
               mail_date: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Now",
+              mail_hint: (m.body_text || "") + " " + (m.body_html || ""),
               isV3: true
             };
           });
@@ -1731,6 +1732,102 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseSenderIdentity(rawFrom, subject = "", hintText = "") {
+      const raw = String(rawFrom || "Unknown Sender").trim();
+      const emailMatch = raw.match(/<([^>\s]+@[^>\s]+)>/i) || raw.match(/([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/i);
+      const emailAddr = emailMatch ? emailMatch[1].toLowerCase() : "";
+      const emailDomain = emailAddr.includes("@") ? emailAddr.split("@")[1] : "";
+
+      let displayName = raw.replace(/<[^>]+>/g, "").trim();
+      displayName = displayName.replace(/^["'\s]+|["'\s]+$/g, "");
+      if (!displayName) displayName = emailAddr || "Unknown Sender";
+
+      const cleanAlpha = displayName.replace(/[^a-zA-Z0-9]/g, "");
+      const initialChar = (cleanAlpha[0] || displayName[0] || "M").toUpperCase();
+
+      const genericMailers = [
+        "gmail.com", "yahoo.com", "outlook.com", "hotmail.com",
+        "amazonses.com", "sendgrid.net", "mailgun.org", "mailersend.net",
+        "postmarkapp.com", "sparkpostmail.com", "brevo.com", "sendinblue.com",
+        "euploading.com", "bwmyga.com", "lnovic.com", "ruutukf.com",
+        "gmeenramy.com", "olipii.com", "ooynib.com", "tanpony.com"
+      ];
+
+      let brandDomain = "";
+      const lowerName = displayName.toLowerCase();
+
+      // 1. Check if display name itself is a domain (e.g. golocalezservices.com, OnMap.ae)
+      const nameDomainMatch = lowerName.match(/\b([a-z0-9-]+\.(?:com|net|org|io|ae|au|uk|co|biz|info|us|ca|me|app|ai)(?:\.[a-z]{2})?)\b/i);
+      if (nameDomainMatch && !genericMailers.includes(nameDomainMatch[1])) {
+        brandDomain = nameDomainMatch[1];
+      }
+
+      // 2. Check non-generic sender email domain
+      if (!brandDomain && emailDomain && !genericMailers.some(g => emailDomain === g || emailDomain.endsWith("." + g))) {
+        brandDomain = emailDomain;
+      }
+
+      // 3. Well-known brand shortcuts
+      if (!brandDomain) {
+        if (lowerName.includes("wordpress")) brandDomain = "wordpress.org";
+        else if (lowerName.includes("500px")) brandDomain = "500px.com";
+        else if (lowerName.includes("github")) brandDomain = "github.com";
+        else if (lowerName.includes("google")) brandDomain = "google.com";
+        else if (lowerName.includes("pinterest")) brandDomain = "pinterest.com";
+        else if (lowerName.includes("medium")) brandDomain = "medium.com";
+        else if (lowerName.includes("linkedin")) brandDomain = "linkedin.com";
+      }
+
+      // 4. Fallback: find domain mentioned in subject or body hint
+      if (!brandDomain) {
+        const textPool = `${subject} ${hintText}`;
+        const urlMatch = textPool.match(/https?:\/\/(?:www\.)?([a-z0-9.-]+\.[a-z]{2,})/i) ||
+                         textPool.match(/\bwww\.([a-z0-9.-]+\.[a-z]{2,})\b/i);
+        if (urlMatch && urlMatch[1]) {
+          const candidate = urlMatch[1].toLowerCase();
+          if (!genericMailers.some(g => candidate === g || candidate.endsWith("." + g))) {
+            brandDomain = candidate;
+          }
+        }
+      }
+
+      return { displayName, emailAddr, brandDomain, initialChar };
+    }
+
+    function buildSenderAvatarHtml(info, sizeClass = "w-9 h-9", imgClass = "w-5 h-5", fontClass = "text-xs") {
+      const color = getAvatarColor(info.initialChar);
+      const safeName = escapeHtml(info.displayName);
+      if (info.brandDomain) {
+        const logoUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(info.brandDomain)}&sz=64`;
+        return `
+          <div class="${sizeClass} rounded-full bg-white/95 border border-white/25 flex items-center justify-center overflow-hidden shrink-0 shadow relative" title="${escapeHtml(info.brandDomain)}">
+            <img
+              src="${logoUrl}"
+              alt="${safeName}"
+              loading="lazy"
+              class="${imgClass} object-contain rounded-sm"
+              onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            />
+            <span style="display:none;" class="w-full h-full ${color.bg} ${color.text} items-center justify-center font-bold ${fontClass} uppercase">${escapeHtml(info.initialChar)}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="${sizeClass} rounded-full ${color.bg} ${color.text} flex items-center justify-center font-bold ${fontClass} uppercase shrink-0 shadow">
+          ${escapeHtml(info.initialChar)}
+        </div>
+      `;
+    }
+
     // Render Inbox List
     function renderInbox() {
       const container = document.getElementById("messagesListContainer");
@@ -1749,39 +1846,37 @@
       emptyState.classList.add("hidden");
 
       container.innerHTML = inboxMessages.map(msg => {
-        const sender = msg.mail_from || "Unknown Sender";
+        const rawSender = msg.mail_from || "Unknown Sender";
         const subject = msg.mail_subject || "(No Subject)";
         const snippet = msg.mail_excerpt || "Click to view message body...";
         const dateStr = msg.mail_date || "Today";
-        const char = (sender[0] || 'M').toUpperCase();
-        const color = getAvatarColor(char);
+        const senderInfo = parseSenderIdentity(rawSender, subject, msg.mail_hint || snippet);
+        const avatarHtml = buildSenderAvatarHtml(senderInfo, "w-9 h-9", "w-5 h-5", "text-xs");
 
         return `
           <div
             onclick="openMessage('${msg.mail_id}')"
             class="px-6 py-4 hover:bg-mailtm-cardHover/70 transition flex items-center justify-between gap-6 cursor-pointer group"
           >
-            <!-- Col 1: Round Colored Avatar -->
-            <div class="w-9 h-9 rounded-full ${color.bg} ${color.text} flex items-center justify-center font-bold text-xs uppercase shrink-0 shadow">
-              ${char}
-            </div>
+            <!-- Col 1: Sender Brand Logo / Clean Avatar -->
+            ${avatarHtml}
 
             <!-- Col 2: Sender Info -->
             <div class="w-48 sm:w-56 shrink-0 min-w-0">
-              <div class="font-bold text-sm text-gray-100 truncate">${sender}</div>
-              <div class="text-xs text-gray-400 truncate mt-0.5">${subject}</div>
+              <div class="font-bold text-sm text-gray-100 truncate">${escapeHtml(senderInfo.displayName)}</div>
+              <div class="text-xs text-gray-400 truncate mt-0.5">${escapeHtml(subject)}</div>
             </div>
 
             <!-- Col 3: Excerpt Snippet -->
             <div class="flex-1 min-w-0 hidden md:block">
               <p class="text-xs text-gray-400 truncate leading-relaxed">
-                ${snippet}
+                ${escapeHtml(snippet)}
               </p>
             </div>
 
             <!-- Col 4: Date & Arrow -->
             <div class="flex items-center gap-3 shrink-0 text-right">
-              <span class="text-xs font-mono text-gray-400 whitespace-nowrap">${dateStr}</span>
+              <span class="text-xs font-mono text-gray-400 whitespace-nowrap">${escapeHtml(dateStr)}</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500 group-hover:text-blue-400 group-hover:translate-x-1 transition"></i>
             </div>
           </div>
@@ -1861,10 +1956,15 @@
     });
 
     function renderEmailReader({ subject, sName, sAddr, dateText, bodyHtml, plainText }) {
+      const senderInfo = parseSenderIdentity(sAddr || sName, subject, plainText || bodyHtml);
       document.getElementById("readerSubjectTitle").innerText = subject || "(No Subject)";
-      document.getElementById("readerSenderFrom").innerText = sName || "Sender";
-      document.getElementById("readerSenderAddress").innerText = sAddr || sName || "Sender";
-      document.getElementById("readerSenderAvatarCircle").innerText = ((sName || "M")[0] || 'M').toUpperCase();
+      document.getElementById("readerSenderFrom").innerText = senderInfo.displayName || sName || "Sender";
+      document.getElementById("readerSenderAddress").innerText = senderInfo.emailAddr || sAddr || sName || "Sender";
+      const avatarEl = document.getElementById("readerSenderAvatarCircle");
+      if (avatarEl) {
+        avatarEl.className = "shrink-0";
+        avatarEl.innerHTML = buildSenderAvatarHtml(senderInfo, "w-10 h-10", "w-6 h-6", "text-sm");
+      }
       document.getElementById("readerDateText").innerText = dateText || new Date().toLocaleString();
 
       const fullContent = (subject || '') + " " + (plainText || '') + " " + (bodyHtml || '');
