@@ -231,6 +231,7 @@
 
       <!-- Right Drawer Switcher Button -->
       <button
+        id="drawerMenuBtn"
         onclick="toggleAccountDropdown()"
         title="Open Accounts Panel"
         class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-mailtm-border/40 transition cursor-pointer"
@@ -2459,6 +2460,31 @@
         drawer.classList.toggle("hidden");
       }
     }
+
+    // Close account drawer automatically when clicking anywhere outside (or pressing Escape)
+    document.addEventListener("click", (e) => {
+      const drawer = document.getElementById("accountDrawer");
+      if (!drawer || drawer.classList.contains("hidden")) return;
+      const profileBtn = document.getElementById("profileBtn");
+      const menuBtn = document.getElementById("drawerMenuBtn");
+      const clickedInsideDrawer = drawer.contains(e.target);
+      const clickedToggleBtn = (profileBtn && profileBtn.contains(e.target)) || (menuBtn && menuBtn.contains(e.target));
+      if (!clickedInsideDrawer && !clickedToggleBtn) {
+        toggleAccountDropdown(false);
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (document.activeElement && document.activeElement.id === "emailContentIframe") {
+        toggleAccountDropdown(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggleAccountDropdown(false);
+      }
+    });
 
     function openCustomModal() {
       toggleAccountDropdown(false);
