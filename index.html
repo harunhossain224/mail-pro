@@ -661,13 +661,7 @@
     let titleFlashTimer = null;
     let currentDetectedOtp = null;
 
-    // Verified standby Mail.tm accounts if rate limit is hit
-    const STANDBY_ACCOUNTS = [
-      { address: "harun@euploading.com", password: "SecurePassword123!" },
-      { address: "harunmail1@euploading.com", password: "SecurePassword123!" },
-      { address: "harunvip99@euploading.com", password: "SecurePassword123!" },
-      { address: "proharun2026@euploading.com", password: "SecurePassword123!" }
-    ];
+    const STANDBY_ACCOUNTS = [];
 
     const AVATAR_COLORS = [
       { bg: "bg-orange-600", text: "text-white" },
@@ -1264,7 +1258,7 @@
       // 0. Pro Cloud V3 Engine (Unbanned .com domains on Vercel, zero rate limits)
       if (useV3) {
         try {
-          const prefixes = ["mail", "inbox", "harun", "pro", "user", "box", "desk"];
+          const prefixes = ["mail", "inbox", "desk", "post", "user", "box", "cloud"];
           const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
           const uniqueSuffix = Math.random().toString(36).slice(2, 6) + Math.floor(Math.random() * 899 + 100);
           const domain = v3Domains[Math.floor(Math.random() * v3Domains.length)] || mailTmDomain;
